@@ -7,7 +7,7 @@ import {
   ScreenHeading,
   ScreenSupplement,
   ScreenTitle,
-} from '@/components/screens/public-screen'
+} from '@/components/public-screen/screen'
 import { useLocalSearchParams } from 'expo-router'
 import { z } from 'zod'
 

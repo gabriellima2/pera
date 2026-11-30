@@ -4,7 +4,7 @@ import {
   ScreenDescription,
   ScreenHeading,
   ScreenTitle,
-} from '@/components/screens/public-screen'
+} from '@/components/public-screen/screen'
 import { CancelResetPasswordButton } from './cancel-reset-password-button'
 import { ResetPasswordForm } from './reset-password-form'
 

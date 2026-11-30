@@ -6,7 +6,7 @@ import {
   ScreenHeader,
   ScreenSupplement,
   ScreenTitle,
-} from '@/components/screens/public-screen'
+} from '@/components/public-screen/screen'
 import { SignUpForm } from './sign-up-form'
 
 export function SignUpScreen() {

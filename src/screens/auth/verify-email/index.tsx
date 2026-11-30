@@ -6,7 +6,7 @@ import {
   ScreenHeader,
   ScreenHeading,
   ScreenTitle,
-} from '@/components/screens/public-screen'
+} from '@/components/public-screen/screen'
 import { useAuth } from '@/contexts/auth-context'
 import { useEffect } from 'react'
 import { AppState } from 'react-native'

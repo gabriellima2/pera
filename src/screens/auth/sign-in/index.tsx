@@ -4,7 +4,7 @@ import {
   ScreenBody,
   ScreenSupplement,
   ScreenTitle,
-} from '@/components/screens/public-screen'
+} from '@/components/public-screen/screen'
 import { SignInForm } from './sign-in-form'
 
 export function SignInScreen() {

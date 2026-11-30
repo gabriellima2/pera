@@ -6,7 +6,7 @@ import {
   ScreenHeader,
   ScreenHeading,
   ScreenTitle,
-} from '@/components/screens/public-screen'
+} from '@/components/public-screen/screen'
 import { ForgotPasswordForm } from './forgot-password-form'
 
 export function ForgotPasswordScreen() {

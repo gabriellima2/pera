@@ -7,7 +7,7 @@ type ScreenTextProps = ComponentProps<typeof Text>
 
 export function Screen({ children, ...props }: ScreenProps) {
   return (
-    <Box flex={1} px="md" justifyContent="center" gap="xl" {...props}>
+    <Box flex={1} px="md" justifyContent="center" gap="lg" {...props}>
       {children}
     </Box>
   )
