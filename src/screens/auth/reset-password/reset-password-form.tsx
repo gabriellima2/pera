@@ -16,14 +16,19 @@ import { useRouter } from 'expo-router'
 import { toast } from 'sonner-native'
 
 export function ResetPasswordForm() {
-  const { updatePassword } = useAuth()
+  const { updatePassword, completePasswordRecovery } = useAuth()
   const router = useRouter()
 
   const { mutateAsync: updatePasswordMutation } = useMutation({
     mutationFn: updatePassword,
-    onSuccess: () => {
-      toast.success('Senha atualizada')
-      router.replace('/(private)/(tabs)/(daily-entries)')
+    onSuccess: async () => {
+      toast.success('Senha atualizada. Entre com sua nova senha.')
+      try {
+        await completePasswordRecovery()
+      } catch {
+        // Password already changed; still send user to sign in.
+      }
+      router.replace('/(auth)/sign-in')
     },
     onError: (error) => {
       toast.error(error.message)
