@@ -28,6 +28,25 @@ function parseParams(url: string) {
   }
 }
 
+function getRedirectTokens(
+  url: string,
+): { accessToken: string; refreshToken: string } | null {
+  const { hash } = parseParams(url)
+
+  const accessToken = hash.get('access_token')
+  const refreshToken = hash.get('refresh_token')
+
+  if (!accessToken || !refreshToken) {
+    return null
+  }
+
+  return { accessToken, refreshToken }
+}
+
+export function urlHasSupabaseAuthRedirectTokens(url: string): boolean {
+  return getRedirectTokens(url) !== null
+}
+
 /**
  * Tokens/errors from GoTrue redirects (implicit flow) arrive in the URL fragment.
  * Errors may also arrive in the query string, so both are checked.
@@ -52,12 +71,13 @@ export async function handleSupabaseAuthRedirect(
     }
   }
 
-  const accessToken = hash.get('access_token')
-  const refreshToken = hash.get('refresh_token')
+  const redirectTokens = getRedirectTokens(url)
 
-  if (!accessToken || !refreshToken) {
+  if (!redirectTokens) {
     return { kind: 'none' }
   }
+
+  const { accessToken, refreshToken } = redirectTokens
 
   const result: AuthRedirectResult =
     hash.get('type') === 'recovery' ? { kind: 'recovery' } : { kind: 'session' }

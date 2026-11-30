@@ -6,7 +6,10 @@ import {
   supabaseClient,
 } from '@/lib/supabase/client'
 import { isEmailVerified } from '@/lib/supabase/email-verified'
-import { handleSupabaseAuthRedirect } from '@/lib/supabase/handle-auth-redirect'
+import {
+  handleSupabaseAuthRedirect,
+  urlHasSupabaseAuthRedirectTokens,
+} from '@/lib/supabase/handle-auth-redirect'
 import type { Session } from '@supabase/supabase-js'
 import * as Linking from 'expo-linking'
 import {
@@ -59,6 +62,8 @@ export function useAuth() {
 export function AuthProvider({ children }: React.PropsWithChildren) {
   const [session, setSession] = useState<Session | null>(null)
   const [isLoading, setIsLoading] = useState(true)
+  const [isProcessingAuthRedirect, setIsProcessingAuthRedirect] =
+    useState(false)
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(false)
   const queryClient = useQueryClient()
 
@@ -67,19 +72,27 @@ export function AuthProvider({ children }: React.PropsWithChildren) {
 
   // Flag recovery before setSession so the Router never sees a session without it.
   const processRedirect = useCallback(async (url: string) => {
-    const result = await handleSupabaseAuthRedirect(url, {
-      onBeforeSetSession: (pending) => {
-        if (isMountedRef.current && pending.kind === 'recovery') {
-          setIsPasswordRecovery(true)
-        }
-      },
-    })
+    if (isMountedRef.current && urlHasSupabaseAuthRedirectTokens(url)) {
+      setIsProcessingAuthRedirect(true)
+    }
 
-    if (!isMountedRef.current) return
+    try {
+      const result = await handleSupabaseAuthRedirect(url, {
+        onBeforeSetSession: (pending) => {
+          if (isMountedRef.current && pending.kind === 'recovery') {
+            setIsPasswordRecovery(true)
+          }
+        },
+      })
 
-    if (result.kind === 'error') {
-      setIsPasswordRecovery(false)
-      toast.error(result.message, { id: 'auth-redirect-error' })
+      if (!isMountedRef.current) return
+
+      if (result.kind === 'error') {
+        setIsPasswordRecovery(false)
+        toast.error(result.message, { id: 'auth-redirect-error' })
+      }
+    } finally {
+      if (isMountedRef.current) setIsProcessingAuthRedirect(false)
     }
   }, [])
 
@@ -310,7 +323,7 @@ export function AuthProvider({ children }: React.PropsWithChildren) {
 
   return (
     <AuthContext.Provider value={value}>
-      {isLoading ? <LoadingScreen /> : children}
+      {isLoading || isProcessingAuthRedirect ? <LoadingScreen /> : children}
     </AuthContext.Provider>
   )
 }
