@@ -11,4 +11,5 @@ export const AUTH_PASSWORD_MIN_LENGTH = 6
 
 export const AUTH_USER_NAME_MAX_LENGTH = 255
 
-export const AUTH_REDIRECT_URL = Linking.createURL('reset-password')
+export const AUTH_PASSWORD_RESET_REDIRECT_URL =
+  Linking.createURL('reset-password')
