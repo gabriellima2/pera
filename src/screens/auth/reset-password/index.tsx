@@ -5,7 +5,7 @@ import {
   ScreenHeading,
   ScreenTitle,
 } from '@/components/screens/public-screen'
-import { ResetPasswordCancelButton } from './reset-password-cancel-button'
+import { CancelResetPasswordButton } from './cancel-reset-password-button'
 import { ResetPasswordForm } from './reset-password-form'
 
 export function ResetPasswordScreen() {
@@ -20,7 +20,7 @@ export function ResetPasswordScreen() {
 
       <ScreenBody>
         <ResetPasswordForm />
-        <ResetPasswordCancelButton />
+        <CancelResetPasswordButton />
       </ScreenBody>
     </Screen>
   )

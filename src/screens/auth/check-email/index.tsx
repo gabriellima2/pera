@@ -1,3 +1,4 @@
+import { ResendSignupConfirmationButton } from '@/components/auth/resend-signup-confirmation-button'
 import { TextLink } from '@/components/links/text-link'
 import {
   Screen,
@@ -7,30 +8,13 @@ import {
   ScreenSupplement,
   ScreenTitle,
 } from '@/components/screens/public-screen'
-import { Button } from '@/components/ui/button'
-import { useAuth } from '@/contexts/auth-context'
-import { useMutation } from '@tanstack/react-query'
 import { useLocalSearchParams } from 'expo-router'
-import { toast } from 'sonner-native'
 import { z } from 'zod'
 
 export function CheckEmailScreen() {
   const params = useLocalSearchParams()
   const parsed = checkEmailSearchParamsSchema.safeParse(params)
   const email = parsed.success ? parsed.data.email : undefined
-
-  const { resendSignupConfirmation } = useAuth()
-
-  const { mutateAsync: resendConfirmation, isPending: isResending } =
-    useMutation({
-      mutationFn: () => resendSignupConfirmation(email),
-      onSuccess: () => {
-        toast.success('E-mail de confirmação reenviado')
-      },
-      onError: (error) => {
-        toast.error(error.message)
-      },
-    })
 
   const destination = email ? `para ${email}` : 'para o seu e-mail'
 
@@ -44,12 +28,7 @@ export function CheckEmailScreen() {
           </ScreenDescription>
         </ScreenHeading>
 
-        <Button
-          label="Reenviar e-mail"
-          variant="secondary"
-          loading={isResending}
-          onPress={() => void resendConfirmation()}
-        />
+        <ResendSignupConfirmationButton email={email} />
 
         <ScreenSupplement>
           <TextLink

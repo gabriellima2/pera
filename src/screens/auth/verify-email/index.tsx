@@ -1,3 +1,4 @@
+import { ResendSignupConfirmationButton } from '@/components/auth/resend-signup-confirmation-button'
 import {
   Screen,
   ScreenBody,
@@ -6,44 +7,14 @@ import {
   ScreenHeading,
   ScreenTitle,
 } from '@/components/screens/public-screen'
-import { Button } from '@/components/ui/button'
-import { PressableFeedback } from '@/components/ui/pressable-feedback'
-import { Text } from '@/components/ui/text'
 import { useAuth } from '@/contexts/auth-context'
-import { useMutation } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { AppState } from 'react-native'
-import { toast } from 'sonner-native'
+import { CheckSignupConfirmationButton } from './check-signup-confirmation-button'
+import { SignOutButton } from './sign-out-button'
 
 export function VerifyEmailScreen() {
-  const { session, resendSignupConfirmation, refreshSession, signOut } =
-    useAuth()
-
-  const { mutateAsync: resendConfirmation, isPending: isResending } =
-    useMutation({
-      mutationFn: () => resendSignupConfirmation(),
-      onSuccess: () => {
-        toast.success('E-mail de confirmação reenviado')
-      },
-      onError: (error) => {
-        toast.error(error.message)
-      },
-    })
-
-  const { mutateAsync: refreshSessionMutation, isPending: isRefreshing } =
-    useMutation({
-      mutationFn: refreshSession,
-      onSuccess: ({ verified }) => {
-        if (!verified) {
-          toast.info(
-            'Ainda não detectamos a confirmação. Tente novamente em instantes.',
-          )
-        }
-      },
-      onError: (error) => {
-        toast.error(error.message)
-      },
-    })
+  const { session, refreshSession } = useAuth()
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (state) => {
@@ -61,9 +32,7 @@ export function VerifyEmailScreen() {
   return (
     <Screen>
       <ScreenHeader>
-        <PressableFeedback onPress={() => void signOut()}>
-          <Text>Sair da conta</Text>
-        </PressableFeedback>
+        <SignOutButton />
       </ScreenHeader>
       <ScreenBody>
         <ScreenHeading flex={1} justifyContent="center" alignItems="center">
@@ -73,17 +42,8 @@ export function VerifyEmailScreen() {
           </ScreenDescription>
         </ScreenHeading>
 
-        <Button
-          label="Já confirmei"
-          loading={isRefreshing}
-          onPress={() => void refreshSessionMutation()}
-        />
-        <Button
-          label="Reenviar e-mail"
-          variant="secondary"
-          loading={isResending}
-          onPress={() => void resendConfirmation()}
-        />
+        <CheckSignupConfirmationButton />
+        <ResendSignupConfirmationButton />
       </ScreenBody>
     </Screen>
   )

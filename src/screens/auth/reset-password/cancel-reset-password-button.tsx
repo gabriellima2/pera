@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { toast } from 'sonner-native'
 
-export function ResetPasswordCancelButton() {
+export function CancelResetPasswordButton() {
   const { cancelPasswordRecovery } = useAuth()
   const router = useRouter()
 
