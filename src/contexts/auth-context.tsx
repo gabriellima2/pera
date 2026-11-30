@@ -1,5 +1,5 @@
 import { LoadingScreen } from '@/components/ui/loading'
-import { AUTH_REDIRECT_URL } from '@/lib/supabase/auth-config'
+import { AUTH_PASSWORD_RESET_REDIRECT_URL } from '@/lib/supabase/auth-config'
 import { isPassableAuthError, throwAuthError } from '@/lib/supabase/auth-errors'
 import {
   bindSupabaseAuthRefreshToAppState,
@@ -20,6 +20,7 @@ import {
 
 import type { SignInInput, SignUpInput } from '@/@types/auth'
 import { useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner-native'
 
 export type ChangePasswordInput = {
   currentPassword: string
@@ -30,6 +31,9 @@ export type ChangePasswordInput = {
 type AuthContextValue = {
   session: Session | null
   isLoading: boolean
+  isPasswordRecovery: boolean
+  completePasswordRecovery: () => Promise<void>
+  cancelPasswordRecovery: () => Promise<void>
   signIn: (input: SignInInput) => Promise<void>
   signUp: (input: SignUpInput) => Promise<void>
   signOut: () => Promise<void>
@@ -54,6 +58,7 @@ export function useAuth() {
 export function AuthProvider({ children }: React.PropsWithChildren) {
   const [session, setSession] = useState<Session | null>(null)
   const [isLoading, setIsLoading] = useState(true)
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false)
   const queryClient = useQueryClient()
 
   useEffect(() => {
@@ -73,15 +78,35 @@ export function AuthProvider({ children }: React.PropsWithChildren) {
     // Sync React from GoTrue; must stay enabled during cold start (INITIAL_SESSION, deeplink).
     const {
       data: { subscription },
-    } = supabaseClient.auth.onAuthStateChange((_event, nextSession) => {
+    } = supabaseClient.auth.onAuthStateChange((event, nextSession) => {
+      if (event === 'SIGNED_OUT' && !cancelled) {
+        setIsPasswordRecovery(false)
+      }
+
       applySession(nextSession)
     })
 
+    // Flag recovery before setSession so the Router never sees a session without it.
+    const processRedirect = async (url: string) => {
+      const result = await handleSupabaseAuthRedirect(url, {
+        onBeforeSetSession: (pending) => {
+          if (!cancelled && pending.kind === 'recovery') {
+            setIsPasswordRecovery(true)
+          }
+        },
+      })
+
+      if (cancelled) return
+
+      if (result.kind === 'error') {
+        setIsPasswordRecovery(false)
+        toast.error(result.message, { id: 'auth-redirect-error' })
+      }
+    }
+
     const onUrl = ({ url }: { url: string }) => {
       // Warm deeplinks: handler updates storage; listener owns React state.
-      void (async () => {
-        await handleSupabaseAuthRedirect(url)
-      })()
+      void processRedirect(url)
     }
 
     const urlSubscription = Linking.addEventListener('url', onUrl)
@@ -92,7 +117,7 @@ export function AuthProvider({ children }: React.PropsWithChildren) {
         const initialUrl = await Linking.getInitialURL()
         if (initialUrl) {
           if (cancelled) return
-          await handleSupabaseAuthRedirect(initialUrl)
+          await processRedirect(initialUrl)
         }
 
         if (cancelled) return
@@ -176,7 +201,7 @@ export function AuthProvider({ children }: React.PropsWithChildren) {
 
   const requestPasswordReset = useCallback(async (email: string) => {
     const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-      redirectTo: AUTH_REDIRECT_URL,
+      redirectTo: AUTH_PASSWORD_RESET_REDIRECT_URL,
     })
 
     if (error) {
@@ -203,6 +228,16 @@ export function AuthProvider({ children }: React.PropsWithChildren) {
       throwAuthError(error)
     }
   }, [])
+
+  const completePasswordRecovery = useCallback(async () => {
+    await signOut()
+    setIsPasswordRecovery(false)
+  }, [signOut])
+
+  const cancelPasswordRecovery = useCallback(async () => {
+    await signOut()
+    setIsPasswordRecovery(false)
+  }, [signOut])
 
   const requestReauthentication = useCallback(async () => {
     const { error } = await supabaseClient.auth.reauthenticate()
@@ -247,6 +282,9 @@ export function AuthProvider({ children }: React.PropsWithChildren) {
     () => ({
       session,
       isLoading,
+      isPasswordRecovery,
+      completePasswordRecovery,
+      cancelPasswordRecovery,
 
       signIn,
       signUp,
@@ -261,6 +299,9 @@ export function AuthProvider({ children }: React.PropsWithChildren) {
     [
       session,
       isLoading,
+      isPasswordRecovery,
+      completePasswordRecovery,
+      cancelPasswordRecovery,
       signIn,
       signUp,
       signOut,
