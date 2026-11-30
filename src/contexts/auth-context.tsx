@@ -15,6 +15,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react'
 
@@ -61,17 +62,57 @@ export function AuthProvider({ children }: React.PropsWithChildren) {
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(false)
   const queryClient = useQueryClient()
 
+  // Ignore async completion after AuthProvider unmount.
+  const isMountedRef = useRef(true)
+
+  // Flag recovery before setSession so the Router never sees a session without it.
+  const processRedirect = useCallback(async (url: string) => {
+    const result = await handleSupabaseAuthRedirect(url, {
+      onBeforeSetSession: (pending) => {
+        if (isMountedRef.current && pending.kind === 'recovery') {
+          setIsPasswordRecovery(true)
+        }
+      },
+    })
+
+    if (!isMountedRef.current) return
+
+    if (result.kind === 'error') {
+      setIsPasswordRecovery(false)
+      toast.error(result.message, { id: 'auth-redirect-error' })
+    }
+  }, [])
+
+  // Resolves the session to show; `undefined` means unmounted mid-way (skip setState).
+  const restoreSession = useCallback(async (): Promise<
+    Session | null | undefined
+  > => {
+    const {
+      data: { session: persisted },
+    } = await supabaseClient.auth.getSession()
+
+    if (!persisted) return null
+
+    const { error } = await supabaseClient.auth.getUser()
+    if (!isMountedRef.current) return undefined
+
+    if (error) {
+      if (isPassableAuthError(error)) return persisted
+
+      await supabaseClient.auth.signOut({ scope: 'local' })
+      queryClient.clear()
+      return null
+    }
+
+    const {
+      data: { session: current },
+    } = await supabaseClient.auth.getSession()
+    // getUser may refresh user claims in storage; React state can still be stale.
+    return current ?? persisted
+  }, [queryClient])
+
   useEffect(() => {
-    // Ignore async completion after AuthProvider unmount; UI updates use applySession / finishBootstrap.
-    let cancelled = false
-
-    const applySession = (next: Session | null) => {
-      if (!cancelled) setSession(next)
-    }
-
-    const finishBootstrap = () => {
-      if (!cancelled) setIsLoading(false)
-    }
+    isMountedRef.current = true
 
     const unsubscribeAppState = bindSupabaseAuthRefreshToAppState()
 
@@ -79,77 +120,30 @@ export function AuthProvider({ children }: React.PropsWithChildren) {
     const {
       data: { subscription },
     } = supabaseClient.auth.onAuthStateChange((event, nextSession) => {
-      if (event === 'SIGNED_OUT' && !cancelled) {
-        setIsPasswordRecovery(false)
-      }
-
-      applySession(nextSession)
+      if (!isMountedRef.current) return
+      if (event === 'SIGNED_OUT') setIsPasswordRecovery(false)
+      setSession(nextSession)
     })
 
-    // Flag recovery before setSession so the Router never sees a session without it.
-    const processRedirect = async (url: string) => {
-      const result = await handleSupabaseAuthRedirect(url, {
-        onBeforeSetSession: (pending) => {
-          if (!cancelled && pending.kind === 'recovery') {
-            setIsPasswordRecovery(true)
-          }
-        },
-      })
-
-      if (cancelled) return
-
-      if (result.kind === 'error') {
-        setIsPasswordRecovery(false)
-        toast.error(result.message, { id: 'auth-redirect-error' })
-      }
-    }
-
-    const onUrl = ({ url }: { url: string }) => {
-      // Warm deeplinks: handler updates storage; listener owns React state.
+    // Warm deeplinks: handler updates storage; listener owns React state.
+    const urlSubscription = Linking.addEventListener('url', ({ url }) => {
       void processRedirect(url)
-    }
-
-    const urlSubscription = Linking.addEventListener('url', onUrl)
+    })
 
     async function bootstrap() {
       try {
         // Apply cold-start deeplink tokens before validating storage (avoids URL ∥ initAuth race).
         const initialUrl = await Linking.getInitialURL()
-        if (initialUrl) {
-          if (cancelled) return
-          await processRedirect(initialUrl)
-        }
+        if (!isMountedRef.current) return
+        if (initialUrl) await processRedirect(initialUrl)
+        if (!isMountedRef.current) return
 
-        if (cancelled) return
-
-        const {
-          data: { session: persisted },
-        } = await supabaseClient.auth.getSession()
-
-        if (persisted) {
-          const { error } = await supabaseClient.auth.getUser()
-          if (cancelled) return
-
-          if (error) {
-            if (isPassableAuthError(error)) {
-              applySession(persisted)
-            } else {
-              await supabaseClient.auth.signOut({ scope: 'local' })
-              queryClient.clear()
-              applySession(null)
-            }
-          } else {
-            const {
-              data: { session: current },
-            } = await supabaseClient.auth.getSession()
-            // getUser may refresh user claims in storage; React state can still be stale.
-            applySession(current ?? persisted)
-          }
-        } else {
-          applySession(null)
+        const restored = await restoreSession()
+        if (isMountedRef.current && restored !== undefined) {
+          setSession(restored)
         }
       } finally {
-        finishBootstrap()
+        if (isMountedRef.current) setIsLoading(false)
       }
     }
 
@@ -157,12 +151,12 @@ export function AuthProvider({ children }: React.PropsWithChildren) {
 
     return () => {
       // Set before unsubscribing so late callbacks skip setState.
-      cancelled = true
+      isMountedRef.current = false
       subscription.unsubscribe()
       urlSubscription.remove()
       unsubscribeAppState()
     }
-  }, [queryClient])
+  }, [processRedirect, restoreSession])
 
   const signIn = useCallback(async (input: SignInInput) => {
     const { error } = await supabaseClient.auth.signInWithPassword({
