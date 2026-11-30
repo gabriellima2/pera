@@ -1,4 +1,4 @@
-import { SignOutConfirmationBottomSheet } from '@/components/bottom-sheets/sign-out-confirmation-bottom-sheet'
+import { SignOutConfirmationBottomSheet } from '@/components/auth/sign-out-confirmation-bottom-sheet'
 import { Box } from '@/components/ui/box'
 import { Button } from '@/components/ui/button'
 import { Text } from '@/components/ui/text'
