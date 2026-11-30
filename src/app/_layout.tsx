@@ -93,7 +93,7 @@ export default function RootLayout() {
 }
 
 function Router() {
-  const { session } = useAuth()
+  const { session, isPasswordRecovery } = useAuth()
   const emailVerified = isEmailVerified(session)
 
   return (
@@ -107,10 +107,17 @@ function Router() {
       <Stack.Protected guard={!session}>
         <Stack.Screen name="(auth)" />
       </Stack.Protected>
-      <Stack.Protected guard={!!session && !emailVerified}>
+      <Stack.Protected guard={!!session && isPasswordRecovery}>
+        <Stack.Screen name="reset-password" />
+      </Stack.Protected>
+      <Stack.Protected
+        guard={!!session && !emailVerified && !isPasswordRecovery}
+      >
         <Stack.Screen name="verify-email" />
       </Stack.Protected>
-      <Stack.Protected guard={!!session && emailVerified}>
+      <Stack.Protected
+        guard={!!session && emailVerified && !isPasswordRecovery}
+      >
         <Stack.Screen name="(private)/(tabs)" />
       </Stack.Protected>
     </Stack>
