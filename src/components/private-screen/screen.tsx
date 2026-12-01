@@ -5,6 +5,7 @@ import { theme } from '@/theme'
 import { useCallback, type ComponentProps } from 'react'
 import {
   FlatList,
+  ScrollView,
   type FlatListProps,
   type ListRenderItemInfo,
 } from 'react-native'
@@ -19,7 +20,6 @@ export function Screen({
       flex={1}
       px="md"
       pt="sm"
-      gap="lg"
       backgroundColor="background"
       style={[
         {
@@ -28,6 +28,27 @@ export function Screen({
             : undefined,
         },
         style,
+      ]}
+      {...props}
+    />
+  )
+}
+
+export function ScreenScrollView({
+  contentContainerStyle,
+  ...props
+}: ComponentProps<typeof ScrollView>) {
+  return (
+    <ScrollView
+      contentContainerStyle={[
+        {
+          flex: 1,
+          paddingHorizontal: theme.spacing.md,
+          paddingTop: theme.spacing.sm,
+          paddingBottom: theme.spacing.md,
+          backgroundColor: theme.colors.background,
+        },
+        contentContainerStyle,
       ]}
       {...props}
     />
