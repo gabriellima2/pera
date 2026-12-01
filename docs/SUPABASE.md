@@ -106,6 +106,12 @@ Se o remoto registrou uma migração antiga com conteúdo diferente do arquivo l
 ## Conteúdo do baseline
 
 - Tabelas: `auth_users`, `daily_entries`, `moment_entries`, `situations`
-- RPC: `create_daily_entry`, `create_moment_entry`, `edit_moment_entry`
+- RPC: `create_daily_entry`, `create_moment_entry`, `edit_moment_entry`, `get_today_daily_entry`
 - Trigger: `on_auth_user_created` em `auth.users`
 - RLS: acesso apenas aos próprios registros; `situations` somente leitura para autenticados
+
+### Data do registro diário
+
+- A coluna `daily_entries.date` é `date` (serialização `yyyy-MM-dd`).
+- O “hoje” usado em `create_daily_entry` e `get_today_daily_entry` é o **dia civil em `America/Sao_Paulo`**, calculado no Postgres (`app_daily_entry_date()`). O app não envia data na criação.
+- Produto focado no Brasil (v1): sem timezone por usuário; viajantes seguem o calendário BR no registro diário.

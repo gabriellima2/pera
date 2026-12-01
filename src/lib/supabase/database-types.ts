@@ -160,8 +160,15 @@ export type Database = {
     }
     Functions: {
       create_daily_entry: {
-        Args: { p_date: string; p_emotion: string; p_notes: string }
+        Args: { p_emotion: string; p_notes: string }
         Returns: string
+      }
+      get_today_daily_entry: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          emotion: string
+          id: string
+        }[]
       }
       create_moment_entry: {
         Args: {
