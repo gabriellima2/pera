@@ -4,7 +4,7 @@ import {
   createVariant,
   VariantProps,
 } from '@shopify/restyle'
-import React, { useMemo } from 'react'
+import { useMemo, type ComponentProps, type ReactNode } from 'react'
 import { ActivityIndicator, Pressable } from 'react-native'
 import { Box } from './box'
 import { Text } from './text'
@@ -14,7 +14,7 @@ const buttonVariant = createVariant<Theme, 'buttonVariants'>({
 })
 
 const BaseButton = createRestyleComponent<
-  VariantProps<Theme, 'buttonVariants'> & React.ComponentProps<typeof Box>,
+  VariantProps<Theme, 'buttonVariants'> & ComponentProps<typeof Box>,
   Theme
 >([buttonVariant], Box)
 
@@ -30,13 +30,13 @@ const fontSizeMap = {
   lg: 16,
 } as const
 
-type ButtonProps = React.ComponentProps<typeof BaseButton> & {
+export type ButtonProps = ComponentProps<typeof BaseButton> & {
   label?: string
   loading?: boolean
   disabled?: boolean
   size?: 'sm' | 'md' | 'lg'
-  iconRight?: React.ReactNode
-  iconLeft?: React.ReactNode
+  iconRight?: ReactNode
+  iconLeft?: ReactNode
   onPress?: () => void
 }
 

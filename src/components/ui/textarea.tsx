@@ -4,6 +4,7 @@ import {
   createVariant,
   VariantProps,
 } from '@shopify/restyle'
+import type { ComponentProps } from 'react'
 import { TextInput } from 'react-native'
 
 const inputVariant = createVariant<Theme, 'inputVariants'>({
@@ -11,18 +12,23 @@ const inputVariant = createVariant<Theme, 'inputVariants'>({
 })
 
 const BaseTextInput = createRestyleComponent<
-  VariantProps<Theme, 'inputVariants'> & React.ComponentProps<typeof TextInput>,
+  VariantProps<Theme, 'inputVariants'> & ComponentProps<typeof TextInput>,
   Theme
 >([inputVariant], TextInput)
+
+type TextareaProps = Omit<
+  ComponentProps<typeof BaseTextInput>,
+  'aria-labelledby'
+> & {
+  id?: string
+}
 
 export function Textarea({
   id,
   style,
   numberOfLines = 4,
   ...props
-}: Omit<React.ComponentProps<typeof BaseTextInput>, 'aria-labelledby'> & {
-  id?: string
-}) {
+}: TextareaProps) {
   return (
     <BaseTextInput
       aria-labelledby={id}

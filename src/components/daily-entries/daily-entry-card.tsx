@@ -15,6 +15,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type PropsWithChildren,
 } from 'react'
 import ReanimatedSwipeable, {
   type SwipeableMethods,
@@ -44,7 +45,7 @@ function useDailyEntryCard() {
   return context
 }
 
-export function DailyEntryCardProvider({ children }: React.PropsWithChildren) {
+export function DailyEntryCardProvider({ children }: PropsWithChildren) {
   const [detailEntry, setDetailEntry] = useState<DailyEntry | null>(null)
   const [deleteEntryId, setDeleteEntryId] = useState<string | null>(null)
 

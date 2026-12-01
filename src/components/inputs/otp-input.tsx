@@ -1,9 +1,8 @@
 import { AUTH_EMAIL_OTP_LENGTH } from '@/lib/supabase/auth-config'
-import type { ComponentProps } from 'react'
-import { Input } from '../ui/input'
+import { Input, type InputProps } from '../ui/input'
 
 type OtpInputProps = Omit<
-  ComponentProps<typeof Input>,
+  InputProps,
   'keyboardType' | 'autoComplete' | 'textContentType' | 'maxLength'
 >
 

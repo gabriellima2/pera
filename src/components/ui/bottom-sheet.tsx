@@ -1,5 +1,5 @@
 import { theme } from '@/theme'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Modal, Pressable, StyleSheet, View } from 'react-native'
 import {
   Gesture,
@@ -15,10 +15,10 @@ import Animated, {
 } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-type BottomSheetProps = {
+export type BottomSheetProps = {
   isVisible: boolean
+  children: ReactNode
   onClose: () => void
-  children: React.ReactNode
 }
 
 const SHEET_HEIGHT = 300

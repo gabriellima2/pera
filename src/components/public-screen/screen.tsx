@@ -1,11 +1,7 @@
-import { Box } from '@/components/ui/box'
-import { Text } from '@/components/ui/text'
-import type { ComponentProps } from 'react'
+import { Box, type BoxProps } from '@/components/ui/box'
+import { Text, type TextProps } from '@/components/ui/text'
 
-type ScreenProps = ComponentProps<typeof Box>
-type ScreenTextProps = ComponentProps<typeof Text>
-
-export function Screen({ children, ...props }: ScreenProps) {
+export function Screen({ children, ...props }: BoxProps) {
   return (
     <Box flex={1} px="md" justifyContent="center" gap="lg" {...props}>
       {children}
@@ -13,7 +9,7 @@ export function Screen({ children, ...props }: ScreenProps) {
   )
 }
 
-export function ScreenHeader({ children, ...props }: ScreenProps) {
+export function ScreenHeader({ children, ...props }: BoxProps) {
   return (
     <Box
       gap="md"
@@ -28,7 +24,7 @@ export function ScreenHeader({ children, ...props }: ScreenProps) {
   )
 }
 
-export function ScreenHeading({ children, ...props }: ScreenProps) {
+export function ScreenHeading({ children, ...props }: BoxProps) {
   return (
     <Box gap="sm" flexShrink={1} minWidth={0} alignSelf="stretch" {...props}>
       {children}
@@ -36,7 +32,7 @@ export function ScreenHeading({ children, ...props }: ScreenProps) {
   )
 }
 
-export function ScreenTitle({ children, ...props }: ScreenTextProps) {
+export function ScreenTitle({ children, ...props }: TextProps) {
   return (
     <Text variant="title" flexShrink={1} {...props}>
       {children}
@@ -44,7 +40,7 @@ export function ScreenTitle({ children, ...props }: ScreenTextProps) {
   )
 }
 
-export function ScreenDescription({ children, ...props }: ScreenTextProps) {
+export function ScreenDescription({ children, ...props }: TextProps) {
   return (
     <Text color="foregroundSecondary" flexShrink={1} {...props}>
       {children}
@@ -52,7 +48,7 @@ export function ScreenDescription({ children, ...props }: ScreenTextProps) {
   )
 }
 
-export function ScreenBody({ children, ...props }: ScreenProps) {
+export function ScreenBody({ children, ...props }: BoxProps) {
   return (
     <Box flex={1} gap="md" {...props}>
       {children}
@@ -60,7 +56,7 @@ export function ScreenBody({ children, ...props }: ScreenProps) {
   )
 }
 
-export function ScreenSupplement({ children, ...props }: ScreenProps) {
+export function ScreenSupplement({ children, ...props }: BoxProps) {
   return (
     <Box
       flexDirection="row"

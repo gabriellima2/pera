@@ -20,6 +20,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type PropsWithChildren,
 } from 'react'
 
 import type { SignInInput, SignUpInput } from '@/@types/auth'
@@ -59,7 +60,7 @@ export function useAuth() {
   return context
 }
 
-export function AuthProvider({ children }: React.PropsWithChildren) {
+export function AuthProvider({ children }: PropsWithChildren) {
   const [session, setSession] = useState<Session | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [isProcessingAuthRedirect, setIsProcessingAuthRedirect] =

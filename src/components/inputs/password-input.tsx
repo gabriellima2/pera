@@ -2,12 +2,11 @@ import { Box } from '@/components/ui/box'
 import { PressableFeedback } from '@/components/ui/pressable-feedback'
 import { theme } from '@/theme'
 import { Eye, EyeOff } from 'lucide-react-native'
-import type { ComponentProps } from 'react'
 import { useState } from 'react'
-import { Input } from '../ui/input'
+import { Input, type InputProps } from '../ui/input'
 
 type PasswordInputProps = Omit<
-  ComponentProps<typeof Input>,
+  InputProps,
   'autoCapitalize' | 'secureTextEntry' | 'autoComplete'
 > & {
   newPassword?: boolean

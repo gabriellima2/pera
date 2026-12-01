@@ -1,8 +1,7 @@
-import type { ComponentProps } from 'react'
-import { Input } from '../ui/input'
+import { Input, type InputProps } from '../ui/input'
 
 type EmailInputProps = Omit<
-  ComponentProps<typeof Input>,
+  InputProps,
   'autoCapitalize' | 'keyboardType' | 'autoComplete'
 >
 

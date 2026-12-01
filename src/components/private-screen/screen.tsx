@@ -55,7 +55,7 @@ export function ScreenScrollView({
   )
 }
 
-export function ScreenSurface({ style, ...props }: ComponentProps<typeof Box>) {
+export function ScreenSurface({ style, ...props }: BoxProps) {
   return <Box backgroundColor="surface" py="lg" px="md" gap="lg" {...props} />
 }
 

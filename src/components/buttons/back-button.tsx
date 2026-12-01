@@ -1,12 +1,9 @@
 import { Href, useRouter } from 'expo-router'
 import { ArrowLeft } from 'lucide-react-native'
-import { Button } from '../ui/button'
+import { Button, type ButtonProps } from '../ui/button'
 import { Text } from '../ui/text'
 
-type BackButtonProps = Omit<
-  React.ComponentProps<typeof Button>,
-  'onPress' | 'children'
-> & {
+type BackButtonProps = Omit<ButtonProps, 'onPress' | 'children'> & {
   fallbackHref?: Href
 }
 

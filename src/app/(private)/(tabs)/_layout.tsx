@@ -7,7 +7,7 @@ import {
   TargetIcon,
   UserIcon,
 } from 'lucide-react-native'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ElementType } from 'react'
 import { Animated } from 'react-native'
 
 const hideTabBarPaths = [
@@ -144,7 +144,7 @@ function TabBarIcon({
   icon: Icon,
   focused,
 }: {
-  icon: React.ElementType
+  icon: ElementType
   focused: boolean
 }) {
   return (

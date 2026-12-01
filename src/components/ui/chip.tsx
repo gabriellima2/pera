@@ -4,11 +4,12 @@ import {
   createVariant,
   type VariantProps,
 } from '@shopify/restyle'
+import { type ComponentProps, type ElementType } from 'react'
 import { Pressable } from 'react-native'
-import { Box } from './box'
+import { Box, type BoxProps } from './box'
 import { Text } from './text'
 
-function ChipGroup(props: React.ComponentProps<typeof Box>) {
+export function ChipGroup(props: BoxProps) {
   return <Box flexDirection="row" gap="sm" flexWrap="wrap" {...props} />
 }
 
@@ -17,18 +18,18 @@ const chipVariant = createVariant<Theme, 'chipVariants'>({
 })
 
 const BaseChip = createRestyleComponent<
-  VariantProps<Theme, 'chipVariants'> & React.ComponentProps<typeof Box>,
+  VariantProps<Theme, 'chipVariants'> & BoxProps,
   Theme
 >([chipVariant], Box)
 
-type ChipProps = React.ComponentProps<typeof BaseChip> & {
+type ChipProps = ComponentProps<typeof BaseChip> & {
   label: string
-  rightIcon?: React.ElementType
-  leftIcon?: React.ElementType
+  rightIcon?: ElementType
+  leftIcon?: ElementType
   onPress: () => void
 }
 
-function Chip({
+export function Chip({
   label,
   rightIcon: RightIcon,
   leftIcon: LeftIcon,
@@ -56,5 +57,3 @@ function Chip({
     </Pressable>
   )
 }
-
-export { Chip, ChipGroup }

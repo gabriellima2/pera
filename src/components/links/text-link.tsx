@@ -1,9 +1,8 @@
 import { Box } from '@/components/ui/box'
 import { PressableFeedback } from '@/components/ui/pressable-feedback'
-import { Text } from '@/components/ui/text'
+import { Text, type TextProps } from '@/components/ui/text'
 import type { Href } from 'expo-router'
 import { Link } from 'expo-router'
-import type { ComponentProps } from 'react'
 
 const TEXT_LINK_HIT_SLOP = { top: 8, bottom: 8, left: 8, right: 8 }
 
@@ -12,7 +11,7 @@ type TextLinkProps = {
   children: string
   prompt?: string
   underline?: boolean
-} & Omit<ComponentProps<typeof Text>, 'children'>
+} & Omit<TextProps, 'children'>
 
 export function TextLink({
   href,

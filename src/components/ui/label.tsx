@@ -1,10 +1,9 @@
-import { Text } from './text'
+import { Text, type TextProps } from './text'
 
-export function Label({
-  htmlFor,
-  ...props
-}: Omit<React.ComponentProps<typeof Text>, 'nativeID'> & {
+export type LabelProps = Omit<TextProps, 'nativeID'> & {
   htmlFor?: string
-}) {
+}
+
+export function Label({ htmlFor, ...props }: LabelProps) {
   return <Text variant="bodyMedium" nativeID={htmlFor} {...props} />
 }

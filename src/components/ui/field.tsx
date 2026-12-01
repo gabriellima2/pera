@@ -1,25 +1,25 @@
 import { useMemo } from 'react'
-import { Box } from './box'
-import { Label } from './label'
-import { Text } from './text'
+import { Box, type BoxProps } from './box'
+import { Label, type LabelProps } from './label'
+import { Text, type TextProps } from './text'
 
-function FieldGroup(props: React.ComponentProps<typeof Box>) {
+export function FieldGroup(props: BoxProps) {
   return <Box gap="lg" {...props} />
 }
 
-function Field(props: React.ComponentProps<typeof Box>) {
+export function Field(props: BoxProps) {
   return <Box gap="sm" {...props} />
 }
 
-function FieldLabel(props: React.ComponentProps<typeof Label>) {
+export function FieldLabel(props: LabelProps) {
   return <Label {...props} />
 }
 
-function FieldError({
+export function FieldError({
   children,
   errors,
   ...props
-}: React.ComponentProps<typeof Text> & {
+}: TextProps & {
   errors?: ({ message?: string } | undefined)[]
 }) {
   const content = useMemo(() => {
@@ -48,5 +48,3 @@ function FieldError({
     </Text>
   )
 }
-
-export { Field, FieldError, FieldGroup, FieldLabel }
