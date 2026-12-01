@@ -45,7 +45,8 @@ export function DeleteDailyEntryBottomSheet({
           queryKey: QUERY_KEYS.DAILY_ENTRIES.PREVIEW,
         })
         queryClient.invalidateQueries({
-          queryKey: QUERY_KEYS.DAILY_ENTRIES.GET_TO_EDIT,
+          queryKey: QUERY_KEYS.DAILY_ENTRIES.GET_TO_EDIT(dailyEntryId),
+          exact: true,
         })
         queryClient.invalidateQueries({
           queryKey: QUERY_KEYS.DAILY_ENTRIES.HAS_TODAY,
