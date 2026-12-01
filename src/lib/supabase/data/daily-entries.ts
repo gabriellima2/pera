@@ -1,34 +1,33 @@
-// Leituras Supabase + tipos Pick do schema (sem sufixo Row/Data).
+// Leituras/escritas Supabase + tipos Pick do schema (sem sufixo Row/Data).
 // "Hoje" do registro diário: America/Sao_Paulo via RPC (app_daily_entry_date no banco).
 // React Query: src/lib/react-query/data/daily-entries.ts
 
+import { RecordFetchError } from '@/errors/record-fetch-error'
+import { RecordsFetchError } from '@/errors/records-fetch-error'
+import { RequiredIdError } from '@/errors/required-id-error'
 import { supabaseClient } from '@/lib/supabase/client'
 import type { Tables } from '@/lib/supabase/database-types'
 
 type DailyEntry = Tables<'daily_entries'>
-
 export const DAILY_ENTRIES_PREVIEW_LIMIT = 7
 
+// Queries
 export type TodayDailyEntry = Pick<DailyEntry, 'id' | 'emotion'>
-export type DailyEntryPreview = Pick<
-  DailyEntry,
-  'id' | 'date' | 'emotion' | 'notes'
->
-
-export type DailyEntryList = Pick<
-  DailyEntry,
-  'id' | 'date' | 'emotion' | 'notes'
->
 
 export async function fetchTodayDailyEntry(): Promise<TodayDailyEntry | null> {
   const result = await supabaseClient.rpc('get_today_daily_entry')
 
   if (result.error) {
-    throw new Error('Erro ao buscar registro diário do dia atual')
+    throw new RecordFetchError()
   }
 
   return result.data?.[0] ?? null
 }
+
+export type DailyEntryPreview = Pick<
+  DailyEntry,
+  'id' | 'date' | 'emotion' | 'notes'
+>
 
 export async function fetchLastDailyEntriesPreview(): Promise<
   DailyEntryPreview[]
@@ -41,11 +40,16 @@ export async function fetchLastDailyEntriesPreview(): Promise<
     .limit(DAILY_ENTRIES_PREVIEW_LIMIT + 1)
 
   if (result.error) {
-    throw new Error('Erro ao buscar registros diários')
+    throw new RecordsFetchError()
   }
 
   return result.data ?? []
 }
+
+export type DailyEntryList = Pick<
+  DailyEntry,
+  'id' | 'date' | 'emotion' | 'notes'
+>
 
 export async function fetchAllDailyEntries(): Promise<DailyEntryList[]> {
   const result = await supabaseClient
@@ -55,7 +59,7 @@ export async function fetchAllDailyEntries(): Promise<DailyEntryList[]> {
     .is('deleted_at', null)
 
   if (result.error) {
-    throw new Error('Erro ao buscar registros diários')
+    throw new RecordsFetchError()
   }
 
   return result.data ?? []
@@ -64,6 +68,31 @@ export async function fetchAllDailyEntries(): Promise<DailyEntryList[]> {
 export async function fetchHasTodayDailyEntry(): Promise<boolean> {
   return (await fetchTodayDailyEntry()) !== null
 }
+
+export type DailyEntryToEdit = Pick<DailyEntry, 'id' | 'emotion' | 'notes'>
+
+export async function fetchDailyEntryToEdit(
+  id: string,
+): Promise<DailyEntryToEdit> {
+  if (!id) {
+    throw new RequiredIdError()
+  }
+
+  const result = await supabaseClient
+    .from('daily_entries')
+    .select('id, emotion, notes')
+    .eq('id', id)
+    .is('deleted_at', null)
+    .single()
+
+  if (result.error) {
+    throw new RecordFetchError()
+  }
+
+  return result.data
+}
+
+// Mutations
 
 export type CreateDailyEntryInput = {
   emotion: string
@@ -87,6 +116,41 @@ export async function createDailyEntry(
     const message =
       CREATE_DAILY_ENTRY_ERROR_MESSAGES_MAP[result.error.message] ||
       CREATE_DAILY_ENTRY_ERROR_MESSAGES_MAP.DEFAULT
+
+    throw new Error(message)
+  }
+}
+
+export type UpdateDailyEntryInput = {
+  id: string
+  emotion: string
+  notes: string | undefined
+}
+
+const UPDATE_DAILY_ENTRY_ERROR_MESSAGES_MAP: Record<string, string> = {
+  DEFAULT: 'Erro ao editar registro diário',
+}
+
+export async function updateDailyEntry(
+  input: UpdateDailyEntryInput,
+): Promise<void> {
+  if (!input.id) {
+    throw new RequiredIdError()
+  }
+
+  const result = await supabaseClient
+    .from('daily_entries')
+    .update({
+      emotion: input.emotion,
+      notes: input.notes || null,
+    })
+    .eq('id', input.id)
+    .is('deleted_at', null)
+
+  if (result.error) {
+    const message =
+      UPDATE_DAILY_ENTRY_ERROR_MESSAGES_MAP[result.error.message] ||
+      UPDATE_DAILY_ENTRY_ERROR_MESSAGES_MAP.DEFAULT
 
     throw new Error(message)
   }

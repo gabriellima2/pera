@@ -1,9 +1,11 @@
 import {
   createDailyEntry,
   fetchAllDailyEntries,
+  fetchDailyEntryToEdit,
   fetchHasTodayDailyEntry,
   fetchLastDailyEntriesPreview,
   fetchTodayDailyEntry,
+  updateDailyEntry,
 } from '@/lib/supabase/data/daily-entries'
 import {
   type QueryClient,
@@ -15,7 +17,9 @@ export type {
   CreateDailyEntryInput,
   DailyEntryList,
   DailyEntryPreview,
+  DailyEntryToEdit,
   TodayDailyEntry,
+  UpdateDailyEntryInput,
 } from '@/lib/supabase/data/daily-entries'
 
 export { DAILY_ENTRIES_PREVIEW_LIMIT } from '@/lib/supabase/data/daily-entries'
@@ -25,7 +29,7 @@ export const dailyEntriesQueryKeys = {
   TODAY: ['today-daily-entry'],
   HAS_TODAY: ['has-today-daily-entry'],
   PREVIEW: ['daily-entries-preview'],
-  GET_TO_EDIT: ['daily-entry-to-edit'],
+  GET_TO_EDIT: (id: string) => ['daily-entry-to-edit', id ?? ''],
 } as const
 
 export function todayDailyEntryQueryOptions() {
@@ -67,4 +71,30 @@ export function invalidateDailyEntriesAfterCreate(queryClient: QueryClient) {
   queryClient.invalidateQueries({ queryKey: dailyEntriesQueryKeys.TODAY })
   queryClient.invalidateQueries({ queryKey: dailyEntriesQueryKeys.HAS_TODAY })
   queryClient.invalidateQueries({ queryKey: dailyEntriesQueryKeys.PREVIEW })
+}
+
+export function dailyEntryToEditQueryOptions(id: string) {
+  return queryOptions({
+    queryKey: dailyEntriesQueryKeys.GET_TO_EDIT(id),
+    queryFn: () => fetchDailyEntryToEdit(id),
+  })
+}
+
+export function updateDailyEntryMutationOptions() {
+  return mutationOptions({
+    mutationFn: updateDailyEntry,
+  })
+}
+
+export function invalidateDailyEntriesAfterEdit(
+  queryClient: QueryClient,
+  id: string,
+) {
+  queryClient.invalidateQueries({ queryKey: dailyEntriesQueryKeys.ALL })
+  queryClient.invalidateQueries({ queryKey: dailyEntriesQueryKeys.TODAY })
+  queryClient.invalidateQueries({ queryKey: dailyEntriesQueryKeys.PREVIEW })
+  queryClient.invalidateQueries({
+    queryKey: dailyEntriesQueryKeys.GET_TO_EDIT(id),
+    exact: true,
+  })
 }
