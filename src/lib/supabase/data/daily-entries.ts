@@ -1,9 +1,9 @@
 // Leituras Supabase + tipos Pick do schema (sem sufixo Row/Data).
+// "Hoje" do registro diário: America/Sao_Paulo via RPC (app_daily_entry_date no banco).
 // React Query: src/lib/react-query/data/daily-entries.ts
 
 import { supabaseClient } from '@/lib/supabase/client'
 import type { Tables } from '@/lib/supabase/database-types'
-import { getCurrentDateString } from '@/utils/date'
 
 type DailyEntry = Tables<'daily_entries'>
 
@@ -21,48 +21,44 @@ export type DailyEntryList = Pick<
 >
 
 export async function fetchTodayDailyEntry(): Promise<TodayDailyEntry | null> {
-  const dailyEntry = await supabaseClient
-    .from('daily_entries')
-    .select('id, emotion')
-    .eq('date', getCurrentDateString())
-    .is('deleted_at', null)
+  const result = await supabaseClient.rpc('get_today_daily_entry')
 
-  if (dailyEntry.error) {
+  if (result.error) {
     throw new Error('Erro ao buscar registro diário do dia atual')
   }
 
-  return dailyEntry.data?.[0] ?? null
+  return result.data?.[0] ?? null
 }
 
 export async function fetchLastDailyEntriesPreview(): Promise<
   DailyEntryPreview[]
 > {
-  const dailyEntries = await supabaseClient
+  const result = await supabaseClient
     .from('daily_entries')
     .select('id, date, emotion, notes')
     .order('date', { ascending: false })
     .is('deleted_at', null)
     .limit(DAILY_ENTRIES_PREVIEW_LIMIT + 1)
 
-  if (dailyEntries.error) {
+  if (result.error) {
     throw new Error('Erro ao buscar registros diários')
   }
 
-  return dailyEntries.data ?? []
+  return result.data ?? []
 }
 
 export async function fetchAllDailyEntries(): Promise<DailyEntryList[]> {
-  const dailyEntries = await supabaseClient
+  const result = await supabaseClient
     .from('daily_entries')
     .select('id, date, emotion, notes')
     .order('date', { ascending: false })
     .is('deleted_at', null)
 
-  if (dailyEntries.error) {
+  if (result.error) {
     throw new Error('Erro ao buscar registros diários')
   }
 
-  return dailyEntries.data ?? []
+  return result.data ?? []
 }
 
 export async function fetchHasTodayDailyEntry(): Promise<boolean> {
@@ -84,7 +80,6 @@ export async function createDailyEntry(
 ): Promise<void> {
   const result = await supabaseClient.rpc('create_daily_entry', {
     p_emotion: input.emotion,
-    p_date: getCurrentDateString(),
     p_notes: (input.notes || null)!,
   })
 
