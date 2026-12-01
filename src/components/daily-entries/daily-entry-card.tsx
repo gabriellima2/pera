@@ -5,7 +5,7 @@ import { PressableFeedback } from '@/components/ui/pressable-feedback'
 import { Text } from '@/components/ui/text'
 import { EMOTION_COLORS, EMOTION_ICONS } from '@/constants/emotions'
 import { theme } from '@/theme'
-import { formatDate } from 'date-fns'
+import { formatDate } from '@/utils/date'
 import { useRouter } from 'expo-router'
 import { Pencil, Trash2 } from 'lucide-react-native'
 import {
@@ -171,9 +171,7 @@ export function DailyEntryCard({ dailyEntry }: DailyEntryCardProps) {
           </Box>
 
           <Box flex={1} gap="xs">
-            <Text variant="bodyMuted">
-              {formatDate(dailyEntry.date, 'dd/MM/yyyy')}
-            </Text>
+            <Text variant="bodyMuted">{formatDate(dailyEntry.date)}</Text>
             {dailyEntry.notes ? (
               <Text variant="caption" numberOfLines={1}>
                 {dailyEntry.notes}

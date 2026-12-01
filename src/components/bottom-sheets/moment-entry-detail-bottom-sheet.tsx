@@ -7,8 +7,7 @@ import {
   EMOTION_LABELS,
 } from '@/constants/emotions'
 import { theme } from '@/theme'
-import { formatDate } from 'date-fns'
-import { ptBR } from 'date-fns/locale'
+import { formatDate } from '@/utils/date'
 import { ScrollView } from 'react-native-gesture-handler'
 
 type MomentEntryDetailBottomSheetProps = {
@@ -51,9 +50,7 @@ export function MomentEntryDetailBottomSheet({
             <Text variant="title">{EMOTION_LABELS[momentEntry.emotion]}</Text>
             {momentEntry.date ? (
               <Text variant="bodyMuted">
-                {formatDate(momentEntry.date, "EEEE, dd 'de' MMMM 'de' yyyy", {
-                  locale: ptBR,
-                })}
+                {formatDate(momentEntry.date, "EEEE, dd 'de' MMMM 'de' yyyy")}
               </Text>
             ) : null}
           </Box>
