@@ -7,6 +7,7 @@ export function createQueryClient() {
       queries: {
         throwOnError: false,
         refetchOnWindowFocus: false,
+        retry: false,
         staleTime: parseMinutesToMilliseconds(10), // 10 minutes
       },
     },

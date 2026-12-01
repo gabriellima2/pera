@@ -1,4 +1,4 @@
-import { dailyEntriesQueryKeys } from '@/lib/react-query/queries/daily-entries'
+import { dailyEntriesQueryKeys } from '@/lib/react-query/data/daily-entries'
 
 export const QUERY_KEYS = {
   DAILY_ENTRIES: dailyEntriesQueryKeys,
