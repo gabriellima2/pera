@@ -163,6 +163,10 @@ export type Database = {
         Args: { p_emotion: string; p_notes: string }
         Returns: string
       }
+      delete_daily_entry: {
+        Args: { p_daily_entry_id: string }
+        Returns: undefined
+      }
       get_today_daily_entry: {
         Args: Record<PropertyKey, never>
         Returns: {

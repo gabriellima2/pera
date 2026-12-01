@@ -63,25 +63,27 @@ LANGUAGE plpgsql
 SECURITY INVOKER
 SET search_path TO public
 AS $$
+DECLARE
+  v_auth_user_id uuid;
 BEGIN
-  IF auth.uid() IS NULL THEN
+  v_auth_user_id := auth.uid();
+
+  IF v_auth_user_id IS NULL THEN
     RAISE EXCEPTION 'UNAUTHENTICATED';
   END IF;
 
   RETURN QUERY
   SELECT de.id, de.emotion
   FROM daily_entries de
-  WHERE de.auth_user_id = auth.uid()
+  WHERE de.auth_user_id = v_auth_user_id
     AND de.date = app_daily_entry_date()
     AND de.deleted_at IS NULL
   LIMIT 1;
 END;
 $$;
 
-GRANT ALL ON FUNCTION public.create_daily_entry(text, text) TO anon;
 GRANT ALL ON FUNCTION public.create_daily_entry(text, text) TO authenticated;
 GRANT ALL ON FUNCTION public.create_daily_entry(text, text) TO service_role;
 
-GRANT ALL ON FUNCTION public.get_today_daily_entry() TO anon;
 GRANT ALL ON FUNCTION public.get_today_daily_entry() TO authenticated;
 GRANT ALL ON FUNCTION public.get_today_daily_entry() TO service_role;

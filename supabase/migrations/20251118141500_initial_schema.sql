@@ -244,39 +244,30 @@ ALTER TABLE "public"."situations" ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "situations_select_authenticated" ON "public"."situations" FOR SELECT TO "authenticated" USING (("active" IS TRUE));
 
 GRANT USAGE ON SCHEMA "public" TO "postgres";
-GRANT USAGE ON SCHEMA "public" TO "anon";
 GRANT USAGE ON SCHEMA "public" TO "authenticated";
 GRANT USAGE ON SCHEMA "public" TO "service_role";
 
-GRANT ALL ON FUNCTION "public"."create_daily_entry"("p_emotion" "text", "p_date" "date", "p_notes" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."create_daily_entry"("p_emotion" "text", "p_date" "date", "p_notes" "text") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."create_daily_entry"("p_emotion" "text", "p_date" "date", "p_notes" "text") TO "service_role";
 
-GRANT ALL ON FUNCTION "public"."create_moment_entry"("p_emotion" "text", "p_situation_id" "uuid", "p_situation_description" "text", "p_date" "date", "p_notes" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."create_moment_entry"("p_emotion" "text", "p_situation_id" "uuid", "p_situation_description" "text", "p_date" "date", "p_notes" "text") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."create_moment_entry"("p_emotion" "text", "p_situation_id" "uuid", "p_situation_description" "text", "p_date" "date", "p_notes" "text") TO "service_role";
 
-GRANT ALL ON FUNCTION "public"."edit_moment_entry"("p_moment_entry_id" "uuid", "p_emotion" "text", "p_situation_id" "uuid", "p_situation_description" "text", "p_date" "date", "p_notes" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."edit_moment_entry"("p_moment_entry_id" "uuid", "p_emotion" "text", "p_situation_id" "uuid", "p_situation_description" "text", "p_date" "date", "p_notes" "text") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."edit_moment_entry"("p_moment_entry_id" "uuid", "p_emotion" "text", "p_situation_id" "uuid", "p_situation_description" "text", "p_date" "date", "p_notes" "text") TO "service_role";
 
-GRANT ALL ON FUNCTION "public"."handle_new_auth_user"() TO "anon";
 GRANT ALL ON FUNCTION "public"."handle_new_auth_user"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."handle_new_auth_user"() TO "service_role";
 
-GRANT ALL ON TABLE "public"."auth_users" TO "anon";
 GRANT ALL ON TABLE "public"."auth_users" TO "authenticated";
 GRANT ALL ON TABLE "public"."auth_users" TO "service_role";
 
-GRANT ALL ON TABLE "public"."daily_entries" TO "anon";
 GRANT ALL ON TABLE "public"."daily_entries" TO "authenticated";
 GRANT ALL ON TABLE "public"."daily_entries" TO "service_role";
 
-GRANT ALL ON TABLE "public"."moment_entries" TO "anon";
 GRANT ALL ON TABLE "public"."moment_entries" TO "authenticated";
 GRANT ALL ON TABLE "public"."moment_entries" TO "service_role";
 
-GRANT ALL ON TABLE "public"."situations" TO "anon";
 GRANT ALL ON TABLE "public"."situations" TO "authenticated";
 GRANT ALL ON TABLE "public"."situations" TO "service_role";
 
