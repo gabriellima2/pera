@@ -11,14 +11,24 @@ import {
 } from '@/components/private-screen/screen'
 import { StateText } from '@/components/texts/state-text'
 import { ListItemSkeleton, ListSkeleton } from '@/components/ui/skeleton'
-import { allDailyEntriesQueryOptions } from '@/lib/react-query/queries/daily-entries'
+import { allDailyEntriesQueryOptions } from '@/lib/react-query/data/daily-entries'
 import { useQuery } from '@tanstack/react-query'
-import { useCallback } from 'react'
+import { useCallback, useMemo } from 'react'
 
 export function DailyEntriesList() {
-  const { data: dailyEntries, isPending: isLoadingDailyEntries } = useQuery(
-    allDailyEntriesQueryOptions(),
-  )
+  const {
+    data: dailyEntries,
+    isError: isErrorDailyEntries,
+    isPending: isLoadingDailyEntries,
+  } = useQuery(allDailyEntriesQueryOptions())
+
+  const data = useMemo(() => {
+    if (isErrorDailyEntries) {
+      return []
+    }
+
+    return dailyEntries
+  }, [isErrorDailyEntries, dailyEntries])
 
   const keyExtractor = useCallback((item: DailyEntry) => item.id, [])
 
@@ -41,16 +51,18 @@ export function DailyEntriesList() {
     () =>
       isLoadingDailyEntries ? (
         <ListSkeleton item={<ListItemSkeleton />} />
+      ) : isErrorDailyEntries ? (
+        <StateText>Erro ao buscar os registros.</StateText>
       ) : (
         <StateText>Nenhum registro encontrado.</StateText>
       ),
-    [isLoadingDailyEntries],
+    [isLoadingDailyEntries, isErrorDailyEntries],
   )
 
   return (
     <DailyEntryCardProvider>
       <ScreenFlatList
-        data={dailyEntries}
+        data={data}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
         ListHeaderComponent={renderListHeaderComponent}

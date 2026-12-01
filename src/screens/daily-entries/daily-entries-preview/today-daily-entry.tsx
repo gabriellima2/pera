@@ -16,7 +16,7 @@ import { StateText } from '@/components/texts/state-text'
 import { PressableFeedback } from '@/components/ui/pressable-feedback'
 import { TextSkeleton } from '@/components/ui/skeleton'
 import { Text } from '@/components/ui/text'
-import { todayDailyEntryQueryOptions } from '@/lib/react-query/queries/daily-entries'
+import { todayDailyEntryQueryOptions } from '@/lib/react-query/data/daily-entries'
 import { useQuery } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 
@@ -25,7 +25,7 @@ export function TodayDailyEntry() {
 
   const {
     data: todayDailyEntry,
-    error: todayDailyEntryError,
+    isError: isErrorTodayDailyEntry,
     isPending: isLoadingTodayDailyEntry,
   } = useQuery(todayDailyEntryQueryOptions())
 
@@ -56,7 +56,7 @@ export function TodayDailyEntry() {
     )
   }
 
-  if (todayDailyEntryError) {
+  if (isErrorTodayDailyEntry) {
     return (
       <ScreenSurface>
         <StateText>Erro ao buscar registro de hoje.</StateText>

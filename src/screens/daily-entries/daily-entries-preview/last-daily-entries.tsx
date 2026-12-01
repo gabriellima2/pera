@@ -15,13 +15,13 @@ import { ListItemSkeleton, ListSkeleton } from '@/components/ui/skeleton'
 import {
   DAILY_ENTRIES_PREVIEW_LIMIT,
   lastDailyEntriesPreviewQueryOptions,
-} from '@/lib/react-query/queries/daily-entries'
+} from '@/lib/react-query/data/daily-entries'
 import { useQuery } from '@tanstack/react-query'
 
 export function LastDailyEntries() {
   const {
     data: lastDailyEntries,
-    error: lastDailyEntriesError,
+    isError: isErrorLastDailyEntries,
     isPending: isLoadingLastDailyEntries,
   } = useQuery(lastDailyEntriesPreviewQueryOptions())
 
@@ -37,7 +37,7 @@ export function LastDailyEntries() {
           <SectionTitle>
             Últimos {DAILY_ENTRIES_PREVIEW_LIMIT} registros
           </SectionTitle>
-          {true && (
+          {hasMoreThanPreviewCount && (
             <TextLink
               variant="caption"
               href="/(private)/(tabs)/(daily-entries)/daily-entries-list"
@@ -53,7 +53,7 @@ export function LastDailyEntries() {
               count={DAILY_ENTRIES_PREVIEW_LIMIT}
               item={<ListItemSkeleton />}
             />
-          ) : lastDailyEntriesError ? (
+          ) : isErrorLastDailyEntries ? (
             <StateText>Erro ao buscar os últimos registros.</StateText>
           ) : hasLastDailyEntries ? (
             <DailyEntryCardProvider>
