@@ -1,5 +1,6 @@
 import {
   createDailyEntry,
+  deleteDailyEntry,
   fetchAllDailyEntries,
   fetchDailyEntryToEdit,
   fetchHasTodayDailyEntry,
@@ -97,4 +98,24 @@ export function invalidateDailyEntriesAfterEdit(
     queryKey: dailyEntriesQueryKeys.GET_TO_EDIT(id),
     exact: true,
   })
+}
+
+export function deleteDailyEntryMutationOptions() {
+  return mutationOptions({
+    mutationFn: deleteDailyEntry,
+  })
+}
+
+export function invalidateDailyEntriesAfterDelete(
+  queryClient: QueryClient,
+  id: string,
+) {
+  queryClient.invalidateQueries({ queryKey: dailyEntriesQueryKeys.ALL })
+  queryClient.invalidateQueries({ queryKey: dailyEntriesQueryKeys.TODAY })
+  queryClient.invalidateQueries({ queryKey: dailyEntriesQueryKeys.PREVIEW })
+  queryClient.invalidateQueries({
+    queryKey: dailyEntriesQueryKeys.GET_TO_EDIT(id),
+    exact: true,
+  })
+  queryClient.invalidateQueries({ queryKey: dailyEntriesQueryKeys.HAS_TODAY })
 }

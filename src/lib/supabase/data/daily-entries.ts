@@ -2,10 +2,12 @@
 // "Hoje" do registro diário: America/Sao_Paulo via RPC (app_daily_entry_date no banco).
 // React Query: src/lib/react-query/data/daily-entries.ts
 
+import { RecordDeleteError } from '@/errors/record-delete-error'
 import { RecordFetchError } from '@/errors/record-fetch-error'
 import { RecordsFetchError } from '@/errors/records-fetch-error'
 import { RequiredIdError } from '@/errors/required-id-error'
 import { supabaseClient } from '@/lib/supabase/client'
+import { getNowISOString } from '@/utils/date'
 import type { Tables } from '@/lib/supabase/database-types'
 
 type DailyEntry = Tables<'daily_entries'>
@@ -153,5 +155,21 @@ export async function updateDailyEntry(
       UPDATE_DAILY_ENTRY_ERROR_MESSAGES_MAP.DEFAULT
 
     throw new Error(message)
+  }
+}
+
+export async function deleteDailyEntry(id: string): Promise<void> {
+  if (!id) {
+    throw new RequiredIdError()
+  }
+
+  const result = await supabaseClient
+    .from('daily_entries')
+    .update({ deleted_at: getNowISOString() })
+    .eq('id', id)
+    .is('deleted_at', null)
+
+  if (result.error) {
+    throw new RecordDeleteError()
   }
 }
