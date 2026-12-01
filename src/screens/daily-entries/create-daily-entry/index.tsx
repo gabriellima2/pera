@@ -29,11 +29,9 @@ export function CreateDailyEntry() {
       {isLoadingHasTodayDailyEntry ? (
         <LoadingScreen />
       ) : isErrorHasTodayDailyEntry ? (
-        <StateText>
-          Erro ao buscar se existe um registro diário para hoje.
-        </StateText>
+        <StateText>Erro ao buscar se existe um registro para hoje.</StateText>
       ) : hasTodayDailyEntry ? (
-        <StateText>Você já possui um registro diário para hoje.</StateText>
+        <StateText>Você já possui um registro para hoje.</StateText>
       ) : (
         <CreateDailyEntryForm emotion={emotion} />
       )}
