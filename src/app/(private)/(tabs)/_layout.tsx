@@ -84,18 +84,6 @@ export default function Layout() {
         }}
       />
       <Tabs.Screen
-        name="(breathing-exercises)"
-        options={{
-          headerShown: false,
-          tabBarLabel: ({ focused }) => (
-            <TabBarLabel label="Exercícios de Respiração" focused={focused} />
-          ),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon icon={TargetIcon} focused={focused} />
-          ),
-        }}
-      />
-      <Tabs.Screen
         name="(moment-entries)"
         options={{
           headerShown: false,
@@ -104,6 +92,18 @@ export default function Layout() {
           ),
           tabBarIcon: ({ focused }) => (
             <TabBarIcon icon={CalendarDaysIcon} focused={focused} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="(breathing-exercises)"
+        options={{
+          headerShown: false,
+          tabBarLabel: ({ focused }) => (
+            <TabBarLabel label="Exercícios" focused={focused} />
+          ),
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon icon={TargetIcon} focused={focused} />
           ),
         }}
       />
