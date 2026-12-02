@@ -1,4 +1,4 @@
-import { getDateString } from '@/utils/date'
+import { getDateString, parseDateString } from '@/utils/date'
 import { useMemo } from 'react'
 import RNDatePicker from 'react-native-date-picker'
 
@@ -24,11 +24,10 @@ export function DatePicker({ id, value, onChangeDate }: DatePickerProps) {
 
 function getDatePickerValue(value: string | undefined | null) {
   const fallback = new Date()
-  const date = value ? new Date(value) : fallback
-
-  if (isNaN(date.getTime())) {
+  if (!value) {
     return fallback
   }
 
-  return date
+  const date = parseDateString(value)
+  return date ?? fallback
 }
