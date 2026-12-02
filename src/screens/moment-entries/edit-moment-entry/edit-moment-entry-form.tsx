@@ -19,12 +19,12 @@ import {
   invalidateMomentEntriesAfterEdit,
   type MomentEntryToEdit,
 } from '@/lib/react-query/data/moment-entries'
+import { getCurrentDateString } from '@/utils/date'
+import { getMomentEntrySituationFormDefaults } from '@/utils/moment-entries/moment-entry-situation'
 import { useForm } from '@tanstack/react-form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
-import { useMemo } from 'react'
 import { toast } from 'sonner-native'
-import { getMomentEntrySituationFormDefaults } from '@/utils/moment-entries/moment-entry-situation'
 import { z } from 'zod'
 
 type EditMomentEntryFormProps = {
@@ -39,27 +39,12 @@ export function EditMomentEntryForm({
   const queryClient = useQueryClient()
   const router = useRouter()
 
-  const defaultValues = useMemo(
-    () => ({
-      emotion: momentEntry.emotion,
-      notes: momentEntry.notes || '',
-      date: momentEntry.date || '',
-      rememberDate: !!momentEntry.date,
-      ...getMomentEntrySituationFormDefaults(momentEntry),
-    }),
-    [momentEntry],
-  )
-
   const { mutateAsync: editMomentEntry } = useMutation({
     ...editMomentEntryMutationOptions(),
     onSuccess: () => {
       toast.success('Registro atualizado com sucesso')
       invalidateMomentEntriesAfterEdit(queryClient, momentEntry.id)
-      if (router.canGoBack()) {
-        router.back()
-      } else {
-        router.push('/(private)/(tabs)/(moment-entries)')
-      }
+      router.push('/(private)/(tabs)/(moment-entries)')
     },
     onError: (error) => {
       toast.error(error.message)
@@ -67,7 +52,13 @@ export function EditMomentEntryForm({
   })
 
   const form = useForm({
-    defaultValues,
+    defaultValues: {
+      emotion: momentEntry.emotion,
+      notes: momentEntry.notes || '',
+      date: momentEntry.date || getCurrentDateString(),
+      rememberDate: !!momentEntry.date,
+      ...getMomentEntrySituationFormDefaults(momentEntry),
+    },
     validators: {
       onSubmit: momentEntryFormSchema,
     },
@@ -154,7 +145,7 @@ export function EditMomentEntryForm({
         <form.Field
           name="rememberDate"
           listeners={{
-            onChange: () => form.setFieldValue('date', ''),
+            onChange: () => form.setFieldValue('date', getCurrentDateString()),
           }}
           children={(field) => {
             const isInvalid =

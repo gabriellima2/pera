@@ -18,6 +18,7 @@ import {
   createMomentEntryMutationOptions,
   invalidateMomentEntriesAfterCreate,
 } from '@/lib/react-query/data/moment-entries'
+import { getCurrentDateString } from '@/utils/date'
 import { useForm } from '@tanstack/react-form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
@@ -51,7 +52,7 @@ export function CreateMomentEntryForm({
     defaultValues: {
       emotion: '',
       notes: '',
-      date: '',
+      date: getCurrentDateString(),
       rememberDate: false,
       situationId: '',
       situationDescription: '',
@@ -138,7 +139,7 @@ export function CreateMomentEntryForm({
         <form.Field
           name="rememberDate"
           listeners={{
-            onChange: () => form.setFieldValue('date', ''),
+            onChange: () => form.setFieldValue('date', getCurrentDateString()),
           }}
           children={(field) => {
             const isInvalid =
