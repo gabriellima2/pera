@@ -8,6 +8,7 @@ import {
 } from '@/constants/emotions'
 import { theme } from '@/theme'
 import { formatDate } from '@/utils/date'
+import { getMomentEntrySituationDisplayText } from '@/utils/moment-entries/moment-entry-situation'
 import { ScrollView } from 'react-native-gesture-handler'
 
 type MomentEntryDetailBottomSheetProps = {
@@ -27,8 +28,7 @@ export function MomentEntryDetailBottomSheet({
   onClose,
   momentEntry,
 }: MomentEntryDetailBottomSheetProps) {
-  const situationText =
-    momentEntry.situations?.label ?? momentEntry.situation_description
+  const situationText = getMomentEntrySituationDisplayText(momentEntry)
 
   return (
     <BottomSheet isVisible={isVisible} onClose={onClose}>
@@ -67,7 +67,13 @@ export function MomentEntryDetailBottomSheet({
             <Text variant="caption" color="foregroundSecondary">
               Situação
             </Text>
-            <Text variant="bodyMuted">{situationText}</Text>
+            {situationText ? (
+              <Text variant="bodyMuted">{situationText}</Text>
+            ) : (
+              <Text variant="bodyMuted" fontStyle="italic">
+                Registro sem situação
+              </Text>
+            )}
           </Box>
 
           <Box

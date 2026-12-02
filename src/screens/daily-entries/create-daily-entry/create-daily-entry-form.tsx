@@ -39,7 +39,7 @@ export function CreateDailyEntryForm({ emotion }: CreateDailyEntryFormProps) {
       toast.success('Registro salvo com sucesso')
       form.reset()
       invalidateDailyEntriesAfterCreate(queryClient)
-      router.replace('/(private)/(tabs)/(daily-entries)')
+      router.push('/(private)/(tabs)/(daily-entries)')
     },
     onError: (error) => {
       toast.error(error.message)

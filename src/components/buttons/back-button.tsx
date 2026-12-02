@@ -24,7 +24,7 @@ export function BackButton({ fallbackHref, ...props }: BackButtonProps) {
         if (router.canGoBack()) {
           router.back()
         } else if (fallbackHref) {
-          router.replace(fallbackHref)
+          router.push(fallbackHref)
         }
       }}
       {...props}

@@ -32,7 +32,7 @@ export function EditDailyEntryForm({ dailyEntry }: EditDailyEntryFormProps) {
     onSuccess: () => {
       toast.success('Registro atualizado com sucesso')
       invalidateDailyEntriesAfterEdit(queryClient, dailyEntry.id)
-      router.replace('/(private)/(tabs)/(daily-entries)')
+      router.push('/(private)/(tabs)/(daily-entries)')
     },
     onError: (error) => {
       toast.error(error.message)

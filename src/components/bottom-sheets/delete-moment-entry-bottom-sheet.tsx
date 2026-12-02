@@ -39,7 +39,8 @@ export function DeleteMomentEntryBottomSheet({
           queryKey: QUERY_KEYS.MOMENT_ENTRIES.ALL,
         })
         queryClient.invalidateQueries({
-          queryKey: QUERY_KEYS.MOMENT_ENTRIES.GET_TO_EDIT,
+          queryKey: QUERY_KEYS.MOMENT_ENTRIES.GET_TO_EDIT(momentEntryId),
+          exact: true,
         })
         toast.success('Registro deletado com sucesso')
         onClose()

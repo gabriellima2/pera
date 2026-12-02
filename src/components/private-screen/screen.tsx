@@ -42,7 +42,6 @@ export function ScreenScrollView({
     <ScrollView
       contentContainerStyle={[
         {
-          flex: 1,
           paddingHorizontal: theme.spacing.md,
           paddingTop: theme.spacing.sm,
           paddingBottom: theme.spacing.md,

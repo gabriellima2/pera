@@ -5,6 +5,7 @@ import { PressableFeedback } from '@/components/ui/pressable-feedback'
 import { Text } from '@/components/ui/text'
 import { EMOTION_COLORS, EMOTION_ICONS } from '@/constants/emotions'
 import type { MomentEntryList } from '@/lib/supabase/data/moment-entries'
+import { getMomentEntrySituationDisplayText } from '@/utils/moment-entries/moment-entry-situation'
 import { theme } from '@/theme'
 import { useRouter } from 'expo-router'
 import { Pencil, Trash2 } from 'lucide-react-native'
@@ -106,6 +107,8 @@ export function MomentEntryCard({ momentEntry }: MomentEntryCardProps) {
     [handleEditMomentEntry, handleDeleteMomentEntry],
   )
 
+  const situationText = getMomentEntrySituationDisplayText(momentEntry)
+
   const renderLeftActions = useCallback(() => {
     return (
       <Box
@@ -168,10 +171,8 @@ export function MomentEntryCard({ momentEntry }: MomentEntryCardProps) {
           </Box>
 
           <Box flex={1} gap="xs">
-            {momentEntry.situations?.label ? (
-              <Text>{momentEntry.situations.label}</Text>
-            ) : momentEntry.situation_description ? (
-              <Text numberOfLines={1}>{momentEntry.situation_description}</Text>
+            {situationText ? (
+              <Text numberOfLines={1}>{situationText}</Text>
             ) : null}
             {momentEntry.notes ? (
               <Text variant="caption" numberOfLines={1}>
