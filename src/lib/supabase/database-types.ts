@@ -167,6 +167,10 @@ export type Database = {
         Args: { p_daily_entry_id: string }
         Returns: undefined
       }
+      delete_moment_entry: {
+        Args: { p_moment_entry_id: string }
+        Returns: undefined
+      }
       get_today_daily_entry: {
         Args: Record<PropertyKey, never>
         Returns: {
