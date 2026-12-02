@@ -36,12 +36,15 @@ export function Screen({
 
 export function ScreenScrollView({
   contentContainerStyle,
+  style,
   ...props
 }: ComponentProps<typeof ScrollView>) {
   return (
     <ScrollView
+      style={[{ flex: 1 }, style]}
       contentContainerStyle={[
         {
+          flexGrow: 1,
           paddingHorizontal: theme.spacing.md,
           paddingTop: theme.spacing.sm,
           paddingBottom: theme.spacing.md,
@@ -49,6 +52,7 @@ export function ScreenScrollView({
         },
         contentContainerStyle,
       ]}
+      keyboardShouldPersistTaps="handled"
       {...props}
     />
   )
