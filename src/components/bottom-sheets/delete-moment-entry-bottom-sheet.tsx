@@ -1,12 +1,19 @@
-import { BottomSheet } from '@/components/ui/bottom-sheet'
-import { Box } from '@/components/ui/box'
-import { Button } from '@/components/ui/button'
-import { Text } from '@/components/ui/text'
-import { QUERY_KEYS } from '@/constants/keys'
-import { supabaseClient } from '@/lib/supabase/client'
-import { getNowISOString } from '@/utils/date'
+import {
+  deleteMomentEntryMutationOptions,
+  invalidateMomentEntriesAfterDelete,
+} from '@/lib/react-query/data/moment-entries'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner-native'
+import {
+  AlertBottomSheet,
+  AlertBottomSheetContent,
+  AlertBottomSheetDescription,
+  AlertBottomSheetFooter,
+  AlertBottomSheetFooterAction,
+  AlertBottomSheetFooterCancel,
+  AlertBottomSheetHeader,
+  AlertBottomSheetTitle,
+} from '../ui/alert-bottom-sheet'
 
 type DeleteMomentEntryBottomSheetProps = {
   isVisible: boolean
@@ -23,25 +30,9 @@ export function DeleteMomentEntryBottomSheet({
 
   const { mutateAsync: deleteMomentEntry, isPending: isDeletingMomentEntry } =
     useMutation({
-      mutationFn: async () => {
-        const result = await supabaseClient
-          .from('moment_entries')
-          .update({ deleted_at: getNowISOString() })
-          .eq('id', momentEntryId)
-          .is('deleted_at', null)
-
-        if (result.error) {
-          throw new Error('Erro ao deletar registro de momento')
-        }
-      },
+      ...deleteMomentEntryMutationOptions(),
       onSuccess: () => {
-        queryClient.invalidateQueries({
-          queryKey: QUERY_KEYS.MOMENT_ENTRIES.ALL,
-        })
-        queryClient.invalidateQueries({
-          queryKey: QUERY_KEYS.MOMENT_ENTRIES.GET_TO_EDIT(momentEntryId),
-          exact: true,
-        })
+        invalidateMomentEntriesAfterDelete(queryClient, momentEntryId)
         toast.success('Registro deletado com sucesso')
         onClose()
       },
@@ -51,31 +42,28 @@ export function DeleteMomentEntryBottomSheet({
     })
 
   return (
-    <BottomSheet isVisible={isVisible} onClose={onClose}>
-      <Box gap="lg">
-        <Box gap="xs">
-          <Text variant="subtitle">Deletar registro</Text>
-          <Text variant="bodyMuted">
+    <AlertBottomSheet isVisible={isVisible} onClose={onClose}>
+      <AlertBottomSheetContent>
+        <AlertBottomSheetHeader>
+          <AlertBottomSheetTitle>Deletar registro</AlertBottomSheetTitle>
+          <AlertBottomSheetDescription>
             Tem certeza que deseja deletar este registro? Esta ação não pode ser
             desfeita.
-          </Text>
-        </Box>
+          </AlertBottomSheetDescription>
+        </AlertBottomSheetHeader>
 
-        <Box gap="sm">
-          <Button
+        <AlertBottomSheetFooter>
+          <AlertBottomSheetFooterAction
             variant="danger"
-            label="Confirmar"
             loading={isDeletingMomentEntry}
-            onPress={deleteMomentEntry}
+            onPress={() => deleteMomentEntry(momentEntryId)}
           />
-          <Button
-            variant="secondary"
-            label="Cancelar"
+          <AlertBottomSheetFooterCancel
             disabled={isDeletingMomentEntry}
             onPress={onClose}
           />
-        </Box>
-      </Box>
-    </BottomSheet>
+        </AlertBottomSheetFooter>
+      </AlertBottomSheetContent>
+    </AlertBottomSheet>
   )
 }

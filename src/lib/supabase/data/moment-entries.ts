@@ -12,6 +12,11 @@ import { assertMomentEntryBusinessRules } from '@/utils/moment-entries/assert-mo
 type MomentEntry = Tables<'moment_entries'>
 type Situation = Tables<'situations'>
 
+const COMMON_ERROR_MESSAGES = {
+  SITUATION_NOT_FOUND: 'Situação não encontrada',
+  MOMENT_ENTRY_NOT_FOUND: 'Registro de momento não encontrado',
+}
+
 export type MomentEntryList = Pick<
   MomentEntry,
   'id' | 'date' | 'situation_description' | 'emotion' | 'notes'
@@ -78,7 +83,7 @@ export type CreateMomentEntryInput = {
 
 const CREATE_MOMENT_ENTRY_ERROR_MESSAGES_MAP: Record<string, string> = {
   DEFAULT: 'Erro ao criar registro de momento',
-  SITUATION_NOT_FOUND: 'Situação não encontrada',
+  SITUATION_NOT_FOUND: COMMON_ERROR_MESSAGES.SITUATION_NOT_FOUND,
 }
 
 export async function createMomentEntry(
@@ -121,8 +126,8 @@ export type EditMomentEntryInput = {
 
 const EDIT_MOMENT_ENTRY_ERROR_MESSAGES_MAP: Record<string, string> = {
   DEFAULT: 'Erro ao editar registro de momento',
-  SITUATION_NOT_FOUND: 'Situação não encontrada',
-  MOMENT_ENTRY_NOT_FOUND: 'Registro de momento não encontrado',
+  SITUATION_NOT_FOUND: COMMON_ERROR_MESSAGES.SITUATION_NOT_FOUND,
+  MOMENT_ENTRY_NOT_FOUND: COMMON_ERROR_MESSAGES.MOMENT_ENTRY_NOT_FOUND,
 }
 
 export async function editMomentEntry(
@@ -153,6 +158,29 @@ export async function editMomentEntry(
     const message =
       EDIT_MOMENT_ENTRY_ERROR_MESSAGES_MAP[result.error.message] ||
       EDIT_MOMENT_ENTRY_ERROR_MESSAGES_MAP.DEFAULT
+
+    throw new Error(message)
+  }
+}
+
+const DELETE_MOMENT_ENTRY_ERROR_MESSAGES_MAP: Record<string, string> = {
+  DEFAULT: 'Erro ao deletar registro de momento',
+  MOMENT_ENTRY_NOT_FOUND: COMMON_ERROR_MESSAGES.MOMENT_ENTRY_NOT_FOUND,
+}
+
+export async function deleteMomentEntry(id: string): Promise<void> {
+  if (!id) {
+    throw new RequiredIdError()
+  }
+
+  const result = await supabaseClient.rpc('delete_moment_entry', {
+    p_moment_entry_id: id,
+  })
+
+  if (result.error) {
+    const message =
+      DELETE_MOMENT_ENTRY_ERROR_MESSAGES_MAP[result.error.message] ||
+      DELETE_MOMENT_ENTRY_ERROR_MESSAGES_MAP.DEFAULT
 
     throw new Error(message)
   }

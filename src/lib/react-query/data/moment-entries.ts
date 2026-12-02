@@ -1,5 +1,6 @@
 import {
   createMomentEntry,
+  deleteMomentEntry,
   editMomentEntry,
   fetchAllMomentEntries,
   fetchMomentEntryToEdit,
@@ -53,6 +54,23 @@ export function invalidateMomentEntriesAfterCreate(queryClient: QueryClient) {
 }
 
 export function invalidateMomentEntriesAfterEdit(
+  queryClient: QueryClient,
+  id: string,
+) {
+  queryClient.invalidateQueries({ queryKey: momentEntriesQueryKeys.ALL })
+  queryClient.invalidateQueries({
+    queryKey: momentEntriesQueryKeys.GET_TO_EDIT(id),
+    exact: true,
+  })
+}
+
+export function deleteMomentEntryMutationOptions() {
+  return mutationOptions({
+    mutationFn: deleteMomentEntry,
+  })
+}
+
+export function invalidateMomentEntriesAfterDelete(
   queryClient: QueryClient,
   id: string,
 ) {
