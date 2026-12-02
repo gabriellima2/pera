@@ -13,6 +13,11 @@ export function parseDateString(value: string) {
 
 export function formatDate(date: Date | string, format = 'dd/MM/yyyy') {
   const dateObject = typeof date === 'string' ? parseISO(date) : date
+
+  if (!isValid(dateObject)) {
+    return ''
+  }
+
   return dateFnsFormatDate(dateObject, format, { locale: ptBR })
 }
 
