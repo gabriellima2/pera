@@ -83,9 +83,10 @@ export function ScreenList(props: BoxProps) {
 
 export function ScreenFlatList<T>({
   contentContainerStyle,
+  bottomTabSpacing = false,
   renderItem,
   ...props
-}: FlatListProps<T>) {
+}: FlatListProps<T> & { bottomTabSpacing?: boolean }) {
   const wrapperRenderItem = useCallback(
     (info: ListRenderItemInfo<T>) => <Box mb="sm">{renderItem?.(info)}</Box>,
     [renderItem],
@@ -97,6 +98,9 @@ export function ScreenFlatList<T>({
         {
           paddingHorizontal: theme.spacing.md,
           paddingVertical: theme.spacing.sm,
+          paddingBottom: bottomTabSpacing
+            ? PADDING_BOTTOM_TAB_BAR_HEIGHT
+            : undefined,
         },
         contentContainerStyle,
       ]}

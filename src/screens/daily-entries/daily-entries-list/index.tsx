@@ -22,13 +22,10 @@ export function DailyEntriesList() {
     isPending: isLoadingDailyEntries,
   } = useQuery(allDailyEntriesQueryOptions())
 
-  const data = useMemo(() => {
-    if (isErrorDailyEntries) {
-      return []
-    }
-
-    return dailyEntries
-  }, [isErrorDailyEntries, dailyEntries])
+  const data = useMemo(
+    () => (isErrorDailyEntries ? [] : (dailyEntries ?? [])),
+    [isErrorDailyEntries, dailyEntries],
+  )
 
   const keyExtractor = useCallback((item: DailyEntry) => item.id, [])
 
