@@ -9,7 +9,7 @@ import {
   SectionHeader,
   SectionTitle,
 } from '@/components/private-screen/section'
-import { StateText } from '@/components/texts/state-text'
+import { StateText } from '@/components/ui/state-text'
 import { Box } from '@/components/ui/box'
 import { ListItemSkeleton, ListSkeleton } from '@/components/ui/skeleton'
 import {

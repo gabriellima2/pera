@@ -9,7 +9,7 @@ import {
   ScreenHeader,
   ScreenTitle,
 } from '@/components/private-screen/screen'
-import { StateText } from '@/components/texts/state-text'
+import { StateText } from '@/components/ui/state-text'
 import { ListItemSkeleton, ListSkeleton } from '@/components/ui/skeleton'
 import { allDailyEntriesQueryOptions } from '@/lib/react-query/data/daily-entries'
 import { useQuery } from '@tanstack/react-query'

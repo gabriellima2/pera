@@ -1,13 +1,18 @@
 import { DeleteMomentEntryBottomSheet } from '@/components/bottom-sheets/delete-moment-entry-bottom-sheet'
 import { MomentEntryDetailBottomSheet } from '@/components/bottom-sheets/moment-entry-detail-bottom-sheet'
+import type { EmotionType } from '@/@types/emotions'
+import {
+  EmotionItem,
+  EmotionItemBadge,
+  EmotionItemIcon,
+} from '@/components/emotions/emotion-item'
 import { DeleteSwipeAction } from '@/components/swipeable/delete-swipe-action'
 import { EditSwipeAction } from '@/components/swipeable/edit-swipe-action'
-import { Box } from '@/components/ui/box'
 import { Card, CardContent } from '@/components/ui/card'
 import { PressableFeedback } from '@/components/ui/pressable-feedback'
 import { SwipeableItem } from '@/components/ui/swipeable-item'
+import { TextOrFallback } from '@/components/ui/text-or-fallback'
 import { Text } from '@/components/ui/text'
-import { EMOTION_COLORS, EMOTION_ICONS } from '@/constants/emotions'
 import type { MomentEntryList } from '@/lib/supabase/data/moment-entries'
 import { getMomentEntrySituationDisplayText } from '@/utils/moment-entries/moment-entry-situation'
 import { useRouter } from 'expo-router'
@@ -103,32 +108,22 @@ export function MomentEntryCard({ momentEntry }: MomentEntryCardProps) {
     >
       <PressableFeedback onPress={() => openDetail(momentEntry)}>
         <Card>
-          <Box
-            backgroundColor={EMOTION_COLORS[momentEntry.emotion]}
-            width={40}
-            height={40}
-            alignItems="center"
-            justifyContent="center"
-            borderRadius="full"
-          >
-            <Text fontSize={20} lineHeight={24}>
-              {EMOTION_ICONS[momentEntry.emotion]}
-            </Text>
-          </Box>
+          <EmotionItem emotion={momentEntry.emotion as EmotionType}>
+            <EmotionItemBadge width={40} height={40}>
+              <EmotionItemIcon fontSize={20} lineHeight={24} />
+            </EmotionItemBadge>
+          </EmotionItem>
 
           <CardContent>
             {situationText ? (
               <Text numberOfLines={1}>{situationText}</Text>
             ) : null}
-            {momentEntry.notes ? (
-              <Text variant="caption" numberOfLines={1}>
-                {momentEntry.notes}
-              </Text>
-            ) : (
-              <Text variant="caption" fontStyle="italic">
-                Registro sem anotações
-              </Text>
-            )}
+            <TextOrFallback
+              value={momentEntry.notes}
+              fallback="Registro sem anotações"
+              variant="caption"
+              numberOfLines={1}
+            />
           </CardContent>
         </Card>
       </PressableFeedback>

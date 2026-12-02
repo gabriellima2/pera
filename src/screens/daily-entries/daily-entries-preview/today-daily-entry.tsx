@@ -12,7 +12,7 @@ import {
   EmotionItemSkeletonLabel,
 } from '@/components/emotions/emotion-item-skeleton'
 import { ScreenSurface } from '@/components/private-screen/screen'
-import { StateText } from '@/components/texts/state-text'
+import { StateText } from '@/components/ui/state-text'
 import { PressableFeedback } from '@/components/ui/pressable-feedback'
 import { TextSkeleton } from '@/components/ui/skeleton'
 import { Text } from '@/components/ui/text'

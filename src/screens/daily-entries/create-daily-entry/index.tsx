@@ -4,7 +4,7 @@ import {
   ScreenScrollView,
   ScreenTitle,
 } from '@/components/private-screen/screen'
-import { StateText } from '@/components/texts/state-text'
+import { StateText } from '@/components/ui/state-text'
 import { LoadingScreen } from '@/components/ui/loading'
 import { hasTodayDailyEntryQueryOptions } from '@/lib/react-query/data/daily-entries'
 import { useQuery } from '@tanstack/react-query'

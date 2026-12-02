@@ -4,7 +4,7 @@ import {
   ScreenScrollView,
   ScreenTitle,
 } from '@/components/private-screen/screen'
-import { StateText } from '@/components/texts/state-text'
+import { StateText } from '@/components/ui/state-text'
 import { LoadingScreen } from '@/components/ui/loading'
 import { useSituationSelectOptions } from '@/hooks/data/situation-select-options'
 import { CreateMomentEntryForm } from './create-moment-entry-form'

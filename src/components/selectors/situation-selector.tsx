@@ -1,6 +1,6 @@
 import type { SelectOption } from '@/@types/options'
 import { Chip, ChipGroup } from '@/components/ui/chip'
-import { StateText } from '../texts/state-text'
+import { StateText } from '../ui/state-text'
 
 type SituationSelectorProps = {
   id?: string

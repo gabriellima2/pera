@@ -1,13 +1,18 @@
+import type { EmotionType } from '@/@types/emotions'
 import { DailyEntryDetailBottomSheet } from '@/components/bottom-sheets/daily-entry-detail-bottom-sheet'
 import { DeleteDailyEntryBottomSheet } from '@/components/bottom-sheets/delete-daily-entry-bottom-sheet'
+import {
+  EmotionItem,
+  EmotionItemBadge,
+  EmotionItemIcon,
+} from '@/components/emotions/emotion-item'
 import { DeleteSwipeAction } from '@/components/swipeable/delete-swipe-action'
 import { EditSwipeAction } from '@/components/swipeable/edit-swipe-action'
-import { Box } from '@/components/ui/box'
 import { Card, CardContent } from '@/components/ui/card'
 import { PressableFeedback } from '@/components/ui/pressable-feedback'
 import { SwipeableItem } from '@/components/ui/swipeable-item'
+import { TextOrFallback } from '@/components/ui/text-or-fallback'
 import { Text } from '@/components/ui/text'
-import { EMOTION_COLORS, EMOTION_ICONS } from '@/constants/emotions'
 import { formatDate } from '@/utils/date'
 import { useRouter } from 'expo-router'
 import {
@@ -104,30 +109,20 @@ export function DailyEntryCard({ dailyEntry }: DailyEntryCardProps) {
     >
       <PressableFeedback onPress={() => openDetail(dailyEntry)}>
         <Card>
-          <Box
-            backgroundColor={EMOTION_COLORS[dailyEntry.emotion]}
-            width={40}
-            height={40}
-            alignItems="center"
-            justifyContent="center"
-            borderRadius="full"
-          >
-            <Text fontSize={20} lineHeight={24}>
-              {EMOTION_ICONS[dailyEntry.emotion]}
-            </Text>
-          </Box>
+          <EmotionItem emotion={dailyEntry.emotion as EmotionType}>
+            <EmotionItemBadge width={40} height={40}>
+              <EmotionItemIcon fontSize={20} lineHeight={24} />
+            </EmotionItemBadge>
+          </EmotionItem>
 
           <CardContent>
-            <Text variant="bodyMuted">{formatDate(dailyEntry.date)}</Text>
-            {dailyEntry.notes ? (
-              <Text variant="caption" numberOfLines={1}>
-                {dailyEntry.notes}
-              </Text>
-            ) : (
-              <Text variant="caption" fontStyle="italic">
-                Registro sem anotações
-              </Text>
-            )}
+            <Text>{formatDate(dailyEntry.date)}</Text>
+            <TextOrFallback
+              value={dailyEntry.notes}
+              fallback="Registro sem anotações"
+              variant="caption"
+              numberOfLines={1}
+            />
           </CardContent>
         </Card>
       </PressableFeedback>
