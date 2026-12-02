@@ -1,25 +1,23 @@
 import { DailyEntryDetailBottomSheet } from '@/components/bottom-sheets/daily-entry-detail-bottom-sheet'
 import { DeleteDailyEntryBottomSheet } from '@/components/bottom-sheets/delete-daily-entry-bottom-sheet'
+import { DeleteSwipeAction } from '@/components/swipeable/delete-swipe-action'
+import { EditSwipeAction } from '@/components/swipeable/edit-swipe-action'
 import { Box } from '@/components/ui/box'
+import { Card, CardContent } from '@/components/ui/card'
 import { PressableFeedback } from '@/components/ui/pressable-feedback'
+import { SwipeableItem } from '@/components/ui/swipeable-item'
 import { Text } from '@/components/ui/text'
 import { EMOTION_COLORS, EMOTION_ICONS } from '@/constants/emotions'
-import { theme } from '@/theme'
 import { formatDate } from '@/utils/date'
 import { useRouter } from 'expo-router'
-import { Pencil, Trash2 } from 'lucide-react-native'
 import {
   createContext,
   useCallback,
   useContext,
   useMemo,
-  useRef,
   useState,
   type PropsWithChildren,
 } from 'react'
-import ReanimatedSwipeable, {
-  type SwipeableMethods,
-} from 'react-native-gesture-handler/ReanimatedSwipeable'
 
 export type DailyEntry = {
   id: string
@@ -84,7 +82,6 @@ type DailyEntryCardProps = {
 
 export function DailyEntryCard({ dailyEntry }: DailyEntryCardProps) {
   const { openDetail, openConfirmDelete } = useDailyEntryCard()
-  const swipeableRef = useRef<SwipeableMethods>(null)
   const router = useRouter()
 
   const handleEditDailyEntry = useCallback(() => {
@@ -98,66 +95,15 @@ export function DailyEntryCard({ dailyEntry }: DailyEntryCardProps) {
     openConfirmDelete(dailyEntry.id)
   }, [dailyEntry.id, openConfirmDelete])
 
-  const handleSwipeableOpen = useCallback(
-    (direction: 'left' | 'right') => {
-      swipeableRef.current?.close()
-      if (direction === 'right') {
-        handleEditDailyEntry()
-      } else if (direction === 'left') {
-        handleDeleteDailyEntry()
-      }
-    },
-    [handleEditDailyEntry, handleDeleteDailyEntry],
-  )
-
-  const renderLeftActions = useCallback(() => {
-    return (
-      <Box
-        width={80}
-        backgroundColor="editSwipe"
-        alignItems="center"
-        justifyContent="center"
-        borderTopLeftRadius="lg"
-        borderBottomLeftRadius="lg"
-      >
-        <Pencil size={24} color={theme.colors.editSwipeForeground} />
-      </Box>
-    )
-  }, [])
-
-  const renderRightActions = useCallback(() => {
-    return (
-      <Box
-        width={80}
-        backgroundColor="deleteSwipe"
-        alignItems="center"
-        justifyContent="center"
-        borderTopRightRadius="lg"
-        borderBottomRightRadius="lg"
-      >
-        <Trash2 size={24} color={theme.colors.deleteSwipeForeground} />
-      </Box>
-    )
-  }, [])
-
   return (
-    <ReanimatedSwipeable
-      ref={swipeableRef}
-      overshootLeft={false}
-      overshootRight={false}
-      onSwipeableOpen={handleSwipeableOpen}
-      renderLeftActions={renderLeftActions}
-      renderRightActions={renderRightActions}
+    <SwipeableItem
+      renderLeftActions={() => <EditSwipeAction side="left" />}
+      renderRightActions={() => <DeleteSwipeAction side="right" />}
+      onSwipeRight={handleEditDailyEntry}
+      onSwipeLeft={handleDeleteDailyEntry}
     >
       <PressableFeedback onPress={() => openDetail(dailyEntry)}>
-        <Box
-          backgroundColor="surface"
-          p="md"
-          borderRadius="lg"
-          flexDirection="row"
-          alignItems="center"
-          gap="md"
-        >
+        <Card>
           <Box
             backgroundColor={EMOTION_COLORS[dailyEntry.emotion]}
             width={40}
@@ -171,7 +117,7 @@ export function DailyEntryCard({ dailyEntry }: DailyEntryCardProps) {
             </Text>
           </Box>
 
-          <Box flex={1} gap="xs">
+          <CardContent>
             <Text variant="bodyMuted">{formatDate(dailyEntry.date)}</Text>
             {dailyEntry.notes ? (
               <Text variant="caption" numberOfLines={1}>
@@ -182,9 +128,9 @@ export function DailyEntryCard({ dailyEntry }: DailyEntryCardProps) {
                 Registro sem anotações
               </Text>
             )}
-          </Box>
-        </Box>
+          </CardContent>
+        </Card>
       </PressableFeedback>
-    </ReanimatedSwipeable>
+    </SwipeableItem>
   )
 }

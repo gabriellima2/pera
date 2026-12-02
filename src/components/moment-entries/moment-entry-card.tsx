@@ -1,26 +1,24 @@
 import { DeleteMomentEntryBottomSheet } from '@/components/bottom-sheets/delete-moment-entry-bottom-sheet'
 import { MomentEntryDetailBottomSheet } from '@/components/bottom-sheets/moment-entry-detail-bottom-sheet'
+import { DeleteSwipeAction } from '@/components/swipeable/delete-swipe-action'
+import { EditSwipeAction } from '@/components/swipeable/edit-swipe-action'
 import { Box } from '@/components/ui/box'
+import { Card, CardContent } from '@/components/ui/card'
 import { PressableFeedback } from '@/components/ui/pressable-feedback'
+import { SwipeableItem } from '@/components/ui/swipeable-item'
 import { Text } from '@/components/ui/text'
 import { EMOTION_COLORS, EMOTION_ICONS } from '@/constants/emotions'
 import type { MomentEntryList } from '@/lib/supabase/data/moment-entries'
 import { getMomentEntrySituationDisplayText } from '@/utils/moment-entries/moment-entry-situation'
-import { theme } from '@/theme'
 import { useRouter } from 'expo-router'
-import { Pencil, Trash2 } from 'lucide-react-native'
 import {
   createContext,
   useCallback,
   useContext,
   useMemo,
-  useRef,
   useState,
   type PropsWithChildren,
 } from 'react'
-import ReanimatedSwipeable, {
-  type SwipeableMethods,
-} from 'react-native-gesture-handler/ReanimatedSwipeable'
 
 export type MomentEntry = MomentEntryList
 
@@ -81,7 +79,6 @@ type MomentEntryCardProps = {
 
 export function MomentEntryCard({ momentEntry }: MomentEntryCardProps) {
   const { openDetail, openConfirmDelete } = useMomentEntryCard()
-  const swipeableRef = useRef<SwipeableMethods>(null)
   const router = useRouter()
 
   const handleEditMomentEntry = useCallback(() => {
@@ -95,68 +92,17 @@ export function MomentEntryCard({ momentEntry }: MomentEntryCardProps) {
     openConfirmDelete(momentEntry.id)
   }, [momentEntry.id, openConfirmDelete])
 
-  const handleSwipeableOpen = useCallback(
-    (direction: 'left' | 'right') => {
-      swipeableRef.current?.close()
-      if (direction === 'right') {
-        handleEditMomentEntry()
-      } else if (direction === 'left') {
-        handleDeleteMomentEntry()
-      }
-    },
-    [handleEditMomentEntry, handleDeleteMomentEntry],
-  )
-
   const situationText = getMomentEntrySituationDisplayText(momentEntry)
 
-  const renderLeftActions = useCallback(() => {
-    return (
-      <Box
-        width={80}
-        backgroundColor="editSwipe"
-        alignItems="center"
-        justifyContent="center"
-        borderTopLeftRadius="lg"
-        borderBottomLeftRadius="lg"
-      >
-        <Pencil size={24} color={theme.colors.editSwipeForeground} />
-      </Box>
-    )
-  }, [])
-
-  const renderRightActions = useCallback(() => {
-    return (
-      <Box
-        width={80}
-        backgroundColor="deleteSwipe"
-        alignItems="center"
-        justifyContent="center"
-        borderTopRightRadius="lg"
-        borderBottomRightRadius="lg"
-      >
-        <Trash2 size={24} color={theme.colors.deleteSwipeForeground} />
-      </Box>
-    )
-  }, [])
-
   return (
-    <ReanimatedSwipeable
-      ref={swipeableRef}
-      overshootLeft={false}
-      overshootRight={false}
-      onSwipeableOpen={handleSwipeableOpen}
-      renderLeftActions={renderLeftActions}
-      renderRightActions={renderRightActions}
+    <SwipeableItem
+      renderLeftActions={() => <EditSwipeAction side="left" />}
+      renderRightActions={() => <DeleteSwipeAction side="right" />}
+      onSwipeRight={handleEditMomentEntry}
+      onSwipeLeft={handleDeleteMomentEntry}
     >
       <PressableFeedback onPress={() => openDetail(momentEntry)}>
-        <Box
-          backgroundColor="surface"
-          p="md"
-          borderRadius="lg"
-          flexDirection="row"
-          alignItems="center"
-          gap="md"
-        >
+        <Card>
           <Box
             backgroundColor={EMOTION_COLORS[momentEntry.emotion]}
             width={40}
@@ -170,7 +116,7 @@ export function MomentEntryCard({ momentEntry }: MomentEntryCardProps) {
             </Text>
           </Box>
 
-          <Box flex={1} gap="xs">
+          <CardContent>
             {situationText ? (
               <Text numberOfLines={1}>{situationText}</Text>
             ) : null}
@@ -183,9 +129,9 @@ export function MomentEntryCard({ momentEntry }: MomentEntryCardProps) {
                 Registro sem anotações
               </Text>
             )}
-          </Box>
-        </Box>
+          </CardContent>
+        </Card>
       </PressableFeedback>
-    </ReanimatedSwipeable>
+    </SwipeableItem>
   )
 }
