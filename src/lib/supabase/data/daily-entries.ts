@@ -109,7 +109,7 @@ export async function createDailyEntry(
 ): Promise<void> {
   const result = await supabaseClient.rpc('create_daily_entry', {
     p_emotion: input.emotion,
-    p_notes: (input.notes || null)!,
+    p_notes: input.notes ?? null,
   })
 
   if (result.error) {

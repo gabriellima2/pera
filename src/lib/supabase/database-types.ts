@@ -160,7 +160,7 @@ export type Database = {
     }
     Functions: {
       create_daily_entry: {
-        Args: { p_emotion: string; p_notes: string }
+        Args: { p_emotion: string; p_notes: string | null }
         Returns: string
       }
       delete_daily_entry: {
@@ -176,22 +176,22 @@ export type Database = {
       }
       create_moment_entry: {
         Args: {
-          p_date: string
+          p_date: string | null
           p_emotion: string
-          p_notes: string
-          p_situation_description: string
-          p_situation_id: string
+          p_notes: string | null
+          p_situation_description: string | null
+          p_situation_id: string | null
         }
         Returns: string
       }
       edit_moment_entry: {
         Args: {
-          p_date: string
+          p_date: string | null
           p_emotion: string
           p_moment_entry_id: string
-          p_notes: string
-          p_situation_description: string
-          p_situation_id: string
+          p_notes: string | null
+          p_situation_description: string | null
+          p_situation_id: string | null
         }
         Returns: string
       }

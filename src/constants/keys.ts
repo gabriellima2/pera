@@ -1,12 +1,9 @@
 import { dailyEntriesQueryKeys } from '@/lib/react-query/data/daily-entries'
+import { momentEntriesQueryKeys } from '@/lib/react-query/data/moment-entries'
+import { situationsQueryKeys } from '@/lib/react-query/data/situations'
 
 export const QUERY_KEYS = {
   DAILY_ENTRIES: dailyEntriesQueryKeys,
-  MOMENT_ENTRIES: {
-    ALL: ['moment-entries'],
-    GET_TO_EDIT: ['moment-entry-to-edit'],
-  },
-  SITUATIONS: {
-    OPTIONS: ['situations-options'],
-  },
+  MOMENT_ENTRIES: momentEntriesQueryKeys,
+  SITUATIONS: situationsQueryKeys,
 }

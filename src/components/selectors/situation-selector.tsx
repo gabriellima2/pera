@@ -1,53 +1,37 @@
+import type { SelectOption } from '@/@types/options'
 import { Chip, ChipGroup } from '@/components/ui/chip'
-import { Text } from '@/components/ui/text'
-import type { SituationType } from '../../screens/moment-entries/create-moment-entry/types'
+import { StateText } from '../texts/state-text'
 
 type SituationSelectorProps = {
   id?: string
-  type: SituationType
   value: string
-  situations: {
-    value: string
-    label: string
-  }[]
-  onSelect: (value: string, type: SituationType) => void
+  options: SelectOption[]
+  onSelect: (value: string) => void
 }
 
 export function SituationSelector({
   id,
-  type,
   value,
-  situations,
+  options,
   onSelect,
 }: SituationSelectorProps) {
+  if (!options || options.length === 0) {
+    return <StateText textAlign="left">Nenhuma situação encontrada</StateText>
+  }
+
   return (
     <ChipGroup aria-labelledby={id}>
-      {situations?.length ? (
-        <>
-          {situations?.map((situation) => {
-            const isSelected = value === situation.value
-            return (
-              <Chip
-                key={situation.value}
-                label={situation.label}
-                variant={isSelected ? 'accent' : undefined}
-                onPress={() => {
-                  onSelect(situation.value, 'predefined')
-                }}
-              />
-            )
-          })}
+      {options.map((option) => {
+        const isSelected = value === option.value
+        return (
           <Chip
-            label="Outro"
-            variant={type === 'custom' ? 'accent' : undefined}
-            onPress={() => {
-              onSelect('', 'custom')
-            }}
+            key={option.value}
+            label={option.label}
+            variant={isSelected ? 'accent' : undefined}
+            onPress={() => onSelect(option.value)}
           />
-        </>
-      ) : (
-        <Text>Nenhuma situação encontrada</Text>
-      )}
+        )
+      })}
     </ChipGroup>
   )
 }
