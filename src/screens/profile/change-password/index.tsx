@@ -1,7 +1,11 @@
 import { BackButton } from '@/components/buttons/back-button'
 import { OtpInput } from '@/components/inputs/otp-input'
 import { PasswordInput } from '@/components/inputs/password-input'
-import { Box } from '@/components/ui/box'
+import {
+  ScreenHeader,
+  ScreenScrollView,
+  ScreenTitle,
+} from '@/components/private-screen/screen'
 import { Button } from '@/components/ui/button'
 import {
   Field,
@@ -9,8 +13,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from '@/components/ui/field'
-import { Form } from '@/components/ui/form'
-import { Text } from '@/components/ui/text'
+import { Form, FormFooter } from '@/components/ui/form'
 import { useAuth } from '@/contexts/auth-context'
 import { ReauthenticationRequiredError } from '@/errors/reauthenticated-required-error'
 import { isReauthenticationNeeded } from '@/lib/supabase/auth-errors'
@@ -23,7 +26,6 @@ import { useForm } from '@tanstack/react-form'
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { useMemo, useState } from 'react'
-import { ScrollView } from 'react-native'
 import { toast } from 'sonner-native'
 import { z } from 'zod'
 
@@ -40,8 +42,8 @@ type ChangePasswordMutationInput = ChangePasswordFormValues & {
 
 export function ChangePasswordScreen() {
   const { changePassword, requestReauthentication } = useAuth()
-  const router = useRouter()
   const [needsReauthentication, setNeedsReauthentication] = useState(false)
+  const router = useRouter()
 
   const { mutateAsync: changePasswordMutation } = useMutation({
     mutationFn: async ({
@@ -117,137 +119,123 @@ export function ChangePasswordScreen() {
   })
 
   return (
-    <Box flex={1}>
-      <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={{ flexGrow: 1 }}
-        keyboardShouldPersistTaps="handled"
-      >
-        <Box px="md" flex={1} mt="lg" gap="lg">
-          <Box gap="md" flexDirection="row" alignItems="center" height={42}>
-            <BackButton />
-            <Text variant="title">Alterar senha</Text>
-          </Box>
+    <ScreenScrollView>
+      <ScreenHeader>
+        <BackButton />
+        <ScreenTitle>Alterar senha</ScreenTitle>
+      </ScreenHeader>
 
-          <Form>
-            <FieldGroup>
-              <form.Field
-                name="currentPassword"
-                children={(field) => {
-                  const isInvalid =
-                    field.state.meta.isTouched && !field.state.meta.isValid
-                  return (
-                    <Field data-invalid={isInvalid}>
-                      <FieldLabel htmlFor={field.name}>Senha atual</FieldLabel>
-                      <PasswordInput
-                        id={field.name}
-                        value={field.state.value}
-                        onChangeText={field.handleChange}
-                        onBlur={field.handleBlur}
-                      />
-                      {isInvalid && (
-                        <FieldError errors={field.state.meta.errors} />
-                      )}
-                    </Field>
-                  )
-                }}
-              />
-              <form.Field
-                name="password"
-                children={(field) => {
-                  const isInvalid =
-                    field.state.meta.isTouched && !field.state.meta.isValid
-                  return (
-                    <Field data-invalid={isInvalid}>
-                      <FieldLabel htmlFor={field.name}>Nova senha</FieldLabel>
-                      <PasswordInput
-                        id={field.name}
-                        newPassword
-                        value={field.state.value}
-                        onChangeText={field.handleChange}
-                        onBlur={field.handleBlur}
-                      />
-                      {isInvalid && (
-                        <FieldError errors={field.state.meta.errors} />
-                      )}
-                    </Field>
-                  )
-                }}
-              />
-              <form.Field
-                name="confirmPassword"
-                children={(field) => {
-                  const isInvalid =
-                    field.state.meta.isTouched && !field.state.meta.isValid
-                  return (
-                    <Field data-invalid={isInvalid}>
-                      <FieldLabel htmlFor={field.name}>
-                        Confirmar nova senha
-                      </FieldLabel>
-                      <PasswordInput
-                        id={field.name}
-                        newPassword
-                        value={field.state.value}
-                        onChangeText={field.handleChange}
-                        onBlur={field.handleBlur}
-                      />
-                      {isInvalid && (
-                        <FieldError errors={field.state.meta.errors} />
-                      )}
-                    </Field>
-                  )
-                }}
-              />
-              {needsReauthentication && (
-                <form.Field
-                  name="nonce"
-                  children={(field) => {
-                    const isInvalid =
-                      field.state.meta.isTouched && !field.state.meta.isValid
-                    return (
-                      <Field data-invalid={isInvalid}>
-                        <FieldLabel htmlFor={field.name}>
-                          Código de confirmação
-                        </FieldLabel>
-                        <OtpInput
-                          id={field.name}
-                          value={field.state.value}
-                          onChangeText={field.handleChange}
-                          onBlur={field.handleBlur}
-                        />
-                        {isInvalid && (
-                          <FieldError errors={field.state.meta.errors} />
-                        )}
-                      </Field>
-                    )
-                  }}
-                />
-              )}
-            </FieldGroup>
-          </Form>
-
-          <Box gap="md">
-            <form.Subscribe
-              selector={(state) => [state.isSubmitting]}
-              children={([isSubmitting]) => (
-                <Button
-                  label="Salvar senha"
-                  loading={isSubmitting}
-                  onPress={form.handleSubmit}
-                />
-              )}
+      <Form>
+        <FieldGroup>
+          <form.Field
+            name="currentPassword"
+            children={(field) => {
+              const isInvalid =
+                field.state.meta.isTouched && !field.state.meta.isValid
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name}>Senha atual</FieldLabel>
+                  <PasswordInput
+                    id={field.name}
+                    value={field.state.value}
+                    onChangeText={field.handleChange}
+                    onBlur={field.handleBlur}
+                  />
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              )
+            }}
+          />
+          <form.Field
+            name="password"
+            children={(field) => {
+              const isInvalid =
+                field.state.meta.isTouched && !field.state.meta.isValid
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name}>Nova senha</FieldLabel>
+                  <PasswordInput
+                    id={field.name}
+                    newPassword
+                    value={field.state.value}
+                    onChangeText={field.handleChange}
+                    onBlur={field.handleBlur}
+                  />
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              )
+            }}
+          />
+          <form.Field
+            name="confirmPassword"
+            children={(field) => {
+              const isInvalid =
+                field.state.meta.isTouched && !field.state.meta.isValid
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name}>
+                    Confirmar nova senha
+                  </FieldLabel>
+                  <PasswordInput
+                    id={field.name}
+                    newPassword
+                    value={field.state.value}
+                    onChangeText={field.handleChange}
+                    onBlur={field.handleBlur}
+                  />
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              )
+            }}
+          />
+          {needsReauthentication && (
+            <form.Field
+              name="nonce"
+              children={(field) => {
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid
+                return (
+                  <Field data-invalid={isInvalid}>
+                    <FieldLabel htmlFor={field.name}>
+                      Código de confirmação
+                    </FieldLabel>
+                    <OtpInput
+                      id={field.name}
+                      value={field.state.value}
+                      onChangeText={field.handleChange}
+                      onBlur={field.handleBlur}
+                    />
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
+                  </Field>
+                )
+              }}
             />
-            {needsReauthentication && (
+          )}
+        </FieldGroup>
+
+        <FormFooter>
+          <form.Subscribe
+            selector={(state) => [state.isSubmitting]}
+            children={([isSubmitting]) => (
               <Button
-                label="Reenviar código de confirmação"
-                variant="secondary"
-                loading={isResendingCode}
-                onPress={() => void resendReauthCode()}
+                label="Salvar senha"
+                loading={isSubmitting}
+                onPress={form.handleSubmit}
               />
             )}
-          </Box>
-        </Box>
-      </ScrollView>
-    </Box>
+          />
+          {needsReauthentication && (
+            <Button
+              label="Reenviar código de confirmação"
+              variant="secondary"
+              loading={isResendingCode}
+              onPress={() => void resendReauthCode()}
+            />
+          )}
+        </FormFooter>
+      </Form>
+    </ScreenScrollView>
   )
 }
