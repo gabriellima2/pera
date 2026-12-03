@@ -7,7 +7,7 @@ import { RecordsFetchError } from '@/errors/records-fetch-error'
 import { RequiredIdError } from '@/errors/required-id-error'
 import { supabaseClient } from '@/lib/supabase/client'
 import type { Tables } from '@/lib/supabase/database-types'
-import { assertMomentEntryBusinessRules } from '@/utils/moment-entries/assert-moment-entry-business-rules'
+import { assertMomentEntryBusinessRules } from '@/utils/assert-moment-entry-business-rules'
 
 type MomentEntry = Tables<'moment_entries'>
 type Situation = Tables<'situations'>

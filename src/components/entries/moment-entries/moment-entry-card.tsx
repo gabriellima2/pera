@@ -1,20 +1,12 @@
-import { DeleteMomentEntryBottomSheet } from '@/components/bottom-sheets/delete-moment-entry-bottom-sheet'
-import { MomentEntryDetailBottomSheet } from '@/components/bottom-sheets/moment-entry-detail-bottom-sheet'
 import type { EmotionType } from '@/@types/emotions'
-import {
-  EmotionItem,
-  EmotionItemBadge,
-  EmotionItemIcon,
-} from '@/components/emotions/emotion-item'
+import { EntryCardEmotionBadge } from '@/components/entries/entry-card-emotion-badge'
+import { EntryCardNotesPreview } from '@/components/entries/entry-card-notes-preview'
 import { DeleteSwipeAction } from '@/components/swipeable/delete-swipe-action'
 import { EditSwipeAction } from '@/components/swipeable/edit-swipe-action'
 import { Card, CardContent } from '@/components/ui/card'
 import { PressableFeedback } from '@/components/ui/pressable-feedback'
 import { SwipeableItem } from '@/components/ui/swipeable-item'
-import { TextOrFallback } from '@/components/ui/text-or-fallback'
 import { Text } from '@/components/ui/text'
-import type { MomentEntryList } from '@/lib/supabase/data/moment-entries'
-import { getMomentEntrySituationDisplayText } from '@/utils/moment-entries/moment-entry-situation'
 import { useRouter } from 'expo-router'
 import {
   createContext,
@@ -24,8 +16,12 @@ import {
   useState,
   type PropsWithChildren,
 } from 'react'
+import { DeleteMomentEntryBottomSheet } from './delete-moment-entry-bottom-sheet'
+import { MomentEntryDetailBottomSheet } from './moment-entry-detail-bottom-sheet'
+import type { MomentEntry } from './types'
+import { getMomentEntrySituationDisplayText } from './utils'
 
-export type MomentEntry = MomentEntryList
+export type { MomentEntry } from './types'
 
 type MomentEntryCardContextValue = {
   openDetail: (entry: MomentEntry) => void
@@ -108,22 +104,13 @@ export function MomentEntryCard({ momentEntry }: MomentEntryCardProps) {
     >
       <PressableFeedback onPress={() => openDetail(momentEntry)}>
         <Card>
-          <EmotionItem emotion={momentEntry.emotion as EmotionType}>
-            <EmotionItemBadge width={40} height={40}>
-              <EmotionItemIcon fontSize={20} lineHeight={24} />
-            </EmotionItemBadge>
-          </EmotionItem>
+          <EntryCardEmotionBadge emotion={momentEntry.emotion as EmotionType} />
 
           <CardContent>
             {situationText ? (
               <Text numberOfLines={1}>{situationText}</Text>
             ) : null}
-            <TextOrFallback
-              value={momentEntry.notes}
-              fallback="Registro sem anotações"
-              variant="caption"
-              numberOfLines={1}
-            />
+            <EntryCardNotesPreview notes={momentEntry.notes} />
           </CardContent>
         </Card>
       </PressableFeedback>

@@ -1,7 +1,7 @@
 import {
   DailyEntryCard,
   DailyEntryCardProvider,
-} from '@/components/daily-entries/daily-entry-card'
+} from '@/components/entries/daily-entries/daily-entry-card'
 import { TextLink } from '@/components/links/text-link'
 import { Screen } from '@/components/private-screen/screen'
 import {

@@ -1,17 +1,11 @@
 import type { EmotionType } from '@/@types/emotions'
-import { DailyEntryDetailBottomSheet } from '@/components/bottom-sheets/daily-entry-detail-bottom-sheet'
-import { DeleteDailyEntryBottomSheet } from '@/components/bottom-sheets/delete-daily-entry-bottom-sheet'
-import {
-  EmotionItem,
-  EmotionItemBadge,
-  EmotionItemIcon,
-} from '@/components/emotions/emotion-item'
+import { EntryCardEmotionBadge } from '@/components/entries/entry-card-emotion-badge'
+import { EntryCardNotesPreview } from '@/components/entries/entry-card-notes-preview'
 import { DeleteSwipeAction } from '@/components/swipeable/delete-swipe-action'
 import { EditSwipeAction } from '@/components/swipeable/edit-swipe-action'
 import { Card, CardContent } from '@/components/ui/card'
 import { PressableFeedback } from '@/components/ui/pressable-feedback'
 import { SwipeableItem } from '@/components/ui/swipeable-item'
-import { TextOrFallback } from '@/components/ui/text-or-fallback'
 import { Text } from '@/components/ui/text'
 import { formatDate } from '@/utils/date'
 import { useRouter } from 'expo-router'
@@ -23,13 +17,11 @@ import {
   useState,
   type PropsWithChildren,
 } from 'react'
+import { DailyEntryDetailBottomSheet } from './daily-entry-detail-bottom-sheet'
+import { DeleteDailyEntryBottomSheet } from './delete-daily-entry-bottom-sheet'
+import type { DailyEntry } from './types'
 
-export type DailyEntry = {
-  id: string
-  date: string
-  emotion: string
-  notes: string | null
-}
+export type { DailyEntry } from './types'
 
 type DailyEntryCardContextValue = {
   openDetail: (entry: DailyEntry) => void
@@ -109,20 +101,11 @@ export function DailyEntryCard({ dailyEntry }: DailyEntryCardProps) {
     >
       <PressableFeedback onPress={() => openDetail(dailyEntry)}>
         <Card>
-          <EmotionItem emotion={dailyEntry.emotion as EmotionType}>
-            <EmotionItemBadge width={40} height={40}>
-              <EmotionItemIcon fontSize={20} lineHeight={24} />
-            </EmotionItemBadge>
-          </EmotionItem>
+          <EntryCardEmotionBadge emotion={dailyEntry.emotion as EmotionType} />
 
           <CardContent>
             <Text>{formatDate(dailyEntry.date)}</Text>
-            <TextOrFallback
-              value={dailyEntry.notes}
-              fallback="Registro sem anotações"
-              variant="caption"
-              numberOfLines={1}
-            />
+            <EntryCardNotesPreview notes={dailyEntry.notes} />
           </CardContent>
         </Card>
       </PressableFeedback>

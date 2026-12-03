@@ -3,7 +3,7 @@ import {
   MomentEntryCard,
   MomentEntryCardProvider,
   type MomentEntry,
-} from '@/components/moment-entries/moment-entry-card'
+} from '@/components/entries/moment-entries/moment-entry-card'
 import {
   ScreenFlatList,
   ScreenHeader,

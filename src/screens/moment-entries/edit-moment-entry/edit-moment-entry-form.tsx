@@ -20,12 +20,12 @@ import {
   type MomentEntryToEdit,
 } from '@/lib/react-query/data/moment-entries'
 import { getCurrentDateString } from '@/utils/date'
-import { getMomentEntrySituationFormDefaults } from '@/utils/moment-entries/moment-entry-situation'
 import { useForm } from '@tanstack/react-form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { toast } from 'sonner-native'
 import { z } from 'zod'
+import { getMomentEntrySituationFormDefaults } from './utils'
 
 type EditMomentEntryFormProps = {
   momentEntry: MomentEntryToEdit

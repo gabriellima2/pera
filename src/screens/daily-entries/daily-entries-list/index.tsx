@@ -3,7 +3,7 @@ import {
   DailyEntryCard,
   DailyEntryCardProvider,
   type DailyEntry,
-} from '@/components/daily-entries/daily-entry-card'
+} from '@/components/entries/daily-entries/daily-entry-card'
 import {
   ScreenFlatList,
   ScreenHeader,
