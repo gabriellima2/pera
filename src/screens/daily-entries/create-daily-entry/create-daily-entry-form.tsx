@@ -1,4 +1,3 @@
-import type { EmotionType } from '@/@types/emotions'
 import { EmotionSelector } from '@/components/selectors/emotion-selector'
 import { Button } from '@/components/ui/button'
 import {
@@ -9,7 +8,7 @@ import {
 } from '@/components/ui/field'
 import { Form } from '@/components/ui/form'
 import { Textarea } from '@/components/ui/textarea'
-import { EMOTION_TYPE_ENUM } from '@/constants/enums'
+import { isValidEmotion } from '@/constants/emotions'
 import {
   createDailyEntryMutationOptions,
   invalidateDailyEntriesAfterCreate,
@@ -17,7 +16,6 @@ import {
 import { useForm } from '@tanstack/react-form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
-import { useMemo } from 'react'
 import { toast } from 'sonner-native'
 import { z } from 'zod'
 
@@ -28,10 +26,6 @@ type CreateDailyEntryFormProps = {
 export function CreateDailyEntryForm({ emotion }: CreateDailyEntryFormProps) {
   const queryClient = useQueryClient()
   const router = useRouter()
-
-  const isValidEmotion = useMemo(() => {
-    return Object.values(EMOTION_TYPE_ENUM).includes(emotion as EmotionType)
-  }, [emotion])
 
   const { mutateAsync: createDailyEntry } = useMutation({
     ...createDailyEntryMutationOptions(),
@@ -48,7 +42,7 @@ export function CreateDailyEntryForm({ emotion }: CreateDailyEntryFormProps) {
 
   const form = useForm({
     defaultValues: {
-      emotion: isValidEmotion ? emotion : '',
+      emotion: isValidEmotion(emotion) ? emotion : '',
       notes: '',
     },
     validators: {

@@ -1,5 +1,19 @@
+import type { EmotionType } from '@/@types/emotions'
 import { theme } from '@/theme'
-import { EMOTION_TYPE_ENUM } from './enums'
+
+export const EMOTION_TYPE_ENUM: Record<
+  'CALM' | 'HAPPY' | 'NEUTRAL' | 'ANXIOUS' | 'SAD' | 'FRUSTRATED',
+  EmotionType
+> = {
+  CALM: 'calm',
+  HAPPY: 'happy',
+  NEUTRAL: 'neutral',
+  ANXIOUS: 'anxious',
+  SAD: 'sad',
+  FRUSTRATED: 'frustrated',
+}
+
+export const EMOTIONS: EmotionType[] = Object.values(EMOTION_TYPE_ENUM)
 
 export const EMOTION_ICONS: Record<string, string> = {
   [EMOTION_TYPE_ENUM.CALM]: '😌',
@@ -26,4 +40,8 @@ export const EMOTION_COLORS: Record<string, keyof typeof theme.colors> = {
   [EMOTION_TYPE_ENUM.ANXIOUS]: 'emotionAnxious',
   [EMOTION_TYPE_ENUM.SAD]: 'emotionSad',
   [EMOTION_TYPE_ENUM.FRUSTRATED]: 'emotionFrustrated',
+}
+
+export function isValidEmotion(emotion: unknown): emotion is EmotionType {
+  return EMOTIONS.includes(emotion as EmotionType)
 }

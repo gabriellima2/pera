@@ -1,7 +1,7 @@
-import { EmotionType } from '@/@types/emotions'
-import { EMOTION_TYPE_ENUM } from '@/constants/enums'
+import type { EmotionType } from '@/@types/emotions'
+import { EMOTIONS } from '@/constants/emotions'
 import { theme } from '@/theme'
-import { ComponentProps, Fragment, ReactNode } from 'react'
+import { Fragment, type ComponentProps, type ReactNode } from 'react'
 import { ScrollView } from 'react-native'
 
 type EmotionHorizontalListProps = Omit<
@@ -30,7 +30,7 @@ export function EmotionHorizontalList({
       ]}
       {...props}
     >
-      {Object.values(EMOTION_TYPE_ENUM).map((emotion) => (
+      {EMOTIONS.map((emotion) => (
         <Fragment key={emotion}>{renderItem(emotion)}</Fragment>
       ))}
     </ScrollView>

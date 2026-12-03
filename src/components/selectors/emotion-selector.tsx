@@ -1,11 +1,7 @@
-import type { EmotionType } from '@/@types/emotions'
-import { EMOTION_ICONS, EMOTION_LABELS } from '@/constants/emotions'
-import { EMOTION_TYPE_ENUM } from '@/constants/enums'
+import { EMOTION_ICONS, EMOTION_LABELS, EMOTIONS } from '@/constants/emotions'
 import { Pressable } from 'react-native'
 import { Box } from '../ui/box'
 import { Text } from '../ui/text'
-
-const EMOTIONS: EmotionType[] = Object.values(EMOTION_TYPE_ENUM)
 
 type EmotionSelectorProps = {
   id?: string
