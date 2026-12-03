@@ -3,8 +3,10 @@ import { BackButton } from '@/components/buttons/back-button'
 import { Box } from '@/components/ui/box'
 import { Button } from '@/components/ui/button'
 import { Text } from '@/components/ui/text'
-import { BREATHING_MODE_LABELS } from '@/constants/breathing-exercises'
-import { BREATHING_MODE_ENUM } from '@/constants/enums'
+import {
+  BREATHING_MODE_CONFIGS,
+  BREATHING_MODE_ENUM,
+} from '@/constants/breathing-exercises'
 import { theme } from '@/theme'
 import * as Haptics from 'expo-haptics'
 import { useLocalSearchParams, useRouter } from 'expo-router'
@@ -28,8 +30,8 @@ export function DoBreathingExercise() {
   const router = useRouter()
 
   const breathingMode = mode
-    ? BREATHING_MODE_OPTIONS[mode]
-    : BREATHING_MODE_OPTIONS[BREATHING_MODE_ENUM.DIAPHRAGMATIC]
+    ? BREATHING_MODE_CONFIGS[mode]
+    : BREATHING_MODE_CONFIGS[BREATHING_MODE_ENUM.DIAPHRAGMATIC]
 
   const [exerciseState, setExerciseState] = useState<ExerciseState>('idle')
   const [phaseIndex, setPhaseIndex] = useState(0)
@@ -299,56 +301,6 @@ export function DoBreathingExercise() {
 }
 
 type ExerciseState = 'idle' | 'countdown' | 'playing' | 'paused' | 'done'
-
-type BreathingPhase = {
-  label: string
-  duration: number
-  targetScale: number
-}
-
-type BreathingModeOption = {
-  label: string
-  phases: BreathingPhase[]
-  cycles: number
-}
-
-const BREATHING_MODE_OPTIONS: Record<string, BreathingModeOption> = {
-  [BREATHING_MODE_ENUM.DIAPHRAGMATIC]: {
-    label: BREATHING_MODE_LABELS[BREATHING_MODE_ENUM.DIAPHRAGMATIC],
-    phases: [
-      { label: 'Inspire', duration: 4000, targetScale: 1 },
-      { label: 'Expire', duration: 4000, targetScale: 0.45 },
-    ],
-    cycles: 6,
-  },
-  [BREATHING_MODE_ENUM.BOX]: {
-    label: BREATHING_MODE_LABELS[BREATHING_MODE_ENUM.BOX],
-    phases: [
-      { label: 'Inspire', duration: 4000, targetScale: 1 },
-      { label: 'Segure', duration: 4000, targetScale: 1 },
-      { label: 'Expire', duration: 4000, targetScale: 0.45 },
-      { label: 'Segure', duration: 4000, targetScale: 0.45 },
-    ],
-    cycles: 4,
-  },
-  [BREATHING_MODE_ENUM['478']]: {
-    label: BREATHING_MODE_LABELS[BREATHING_MODE_ENUM['478']],
-    phases: [
-      { label: 'Inspire', duration: 4000, targetScale: 1 },
-      { label: 'Segure', duration: 7000, targetScale: 1 },
-      { label: 'Expire', duration: 8000, targetScale: 0.45 },
-    ],
-    cycles: 4,
-  },
-  [BREATHING_MODE_ENUM.COHERENT]: {
-    label: BREATHING_MODE_LABELS[BREATHING_MODE_ENUM.COHERENT],
-    phases: [
-      { label: 'Inspire', duration: 5000, targetScale: 1 },
-      { label: 'Expire', duration: 5000, targetScale: 0.45 },
-    ],
-    cycles: 5,
-  },
-}
 
 const CIRCLE_SIZE = 200
 const INITIAL_SCALE = 0.45

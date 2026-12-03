@@ -1,5 +1,5 @@
-import { SelectBreathingMode } from '@/screens/breathing-exercises/select-breathing-mode'
+import { SelectBreathingExercise } from '@/screens/breathing-exercises/select-breathing-exercise'
 
 export default function Screen() {
-  return <SelectBreathingMode />
+  return <SelectBreathingExercise />
 }
