@@ -1,5 +1,6 @@
 import {
   ScreenHeader,
+  ScreenList,
   ScreenScrollView,
   ScreenTitle,
 } from '@/components/private-screen/screen'
@@ -32,19 +33,21 @@ export function ProfileScreen() {
 
         <Section>
           <SectionTitle>Segurança</SectionTitle>
-          <Link href="/(private)/(tabs)/(profile)/change-password" asChild>
-            <PressableFeedback>
-              <Card>
-                <CardHeader>
-                  <CardTitle>Alterar senha</CardTitle>
-                  <CardDescription>
-                    Atualize a senha de acesso da sua conta
-                  </CardDescription>
-                </CardHeader>
-                <ChevronRightIcon />
-              </Card>
-            </PressableFeedback>
-          </Link>
+          <ScreenList>
+            <Link href="/(private)/(tabs)/(profile)/change-password" asChild>
+              <PressableFeedback>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Alterar senha</CardTitle>
+                    <CardDescription>
+                      Atualize a senha de acesso da sua conta
+                    </CardDescription>
+                  </CardHeader>
+                  <ChevronRightIcon />
+                </Card>
+              </PressableFeedback>
+            </Link>
+          </ScreenList>
         </Section>
 
         <SignOutButton />
