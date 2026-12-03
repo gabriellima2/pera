@@ -1,4 +1,5 @@
 import { Box, type BoxProps } from '@/components/ui/box'
+import { Text, type TextProps } from './text'
 
 export function Card(props: BoxProps) {
   return (
@@ -14,6 +15,14 @@ export function Card(props: BoxProps) {
   )
 }
 
-export function CardContent(props: BoxProps) {
+export function CardHeader(props: BoxProps) {
   return <Box flex={1} gap="xs" {...props} />
+}
+
+export function CardTitle(props: TextProps) {
+  return <Text variant="subtitle" {...props} />
+}
+
+export function CardDescription(props: TextProps) {
+  return <Text variant="bodyMuted" {...props} />
 }

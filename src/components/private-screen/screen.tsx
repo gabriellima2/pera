@@ -37,8 +37,9 @@ export function Screen({
 export function ScreenScrollView({
   contentContainerStyle,
   style,
+  bottomTabSpacing = false,
   ...props
-}: ComponentProps<typeof ScrollView>) {
+}: ComponentProps<typeof ScrollView> & { bottomTabSpacing?: boolean }) {
   return (
     <ScrollView
       style={[{ flex: 1 }, style]}
@@ -47,7 +48,9 @@ export function ScreenScrollView({
           flexGrow: 1,
           paddingHorizontal: theme.spacing.md,
           paddingTop: theme.spacing.sm,
-          paddingBottom: theme.spacing.md,
+          paddingBottom: bottomTabSpacing
+            ? PADDING_BOTTOM_TAB_BAR_HEIGHT
+            : theme.spacing.md,
           backgroundColor: theme.colors.background,
         },
         contentContainerStyle,

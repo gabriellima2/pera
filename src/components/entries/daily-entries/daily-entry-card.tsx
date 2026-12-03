@@ -3,7 +3,7 @@ import { EntryCardEmotionBadge } from '@/components/entries/entry-card-emotion-b
 import { EntryCardNotesPreview } from '@/components/entries/entry-card-notes-preview'
 import { DeleteSwipeAction } from '@/components/swipeable/delete-swipe-action'
 import { EditSwipeAction } from '@/components/swipeable/edit-swipe-action'
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardHeader } from '@/components/ui/card'
 import { PressableFeedback } from '@/components/ui/pressable-feedback'
 import { SwipeableItem } from '@/components/ui/swipeable-item'
 import { Text } from '@/components/ui/text'
@@ -103,10 +103,10 @@ export function DailyEntryCard({ dailyEntry }: DailyEntryCardProps) {
         <Card>
           <EntryCardEmotionBadge emotion={dailyEntry.emotion as EmotionType} />
 
-          <CardContent>
+          <CardHeader>
             <Text>{formatDate(dailyEntry.date)}</Text>
             <EntryCardNotesPreview notes={dailyEntry.notes} />
-          </CardContent>
+          </CardHeader>
         </Card>
       </PressableFeedback>
     </SwipeableItem>

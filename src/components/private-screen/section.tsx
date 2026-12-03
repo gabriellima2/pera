@@ -5,6 +5,10 @@ export function Section(props: BoxProps) {
   return <Box gap="md" {...props} />
 }
 
+export function SectionGroup(props: BoxProps) {
+  return <Box gap="lg" {...props} />
+}
+
 export function SectionHeader(props: BoxProps) {
   return (
     <Box
