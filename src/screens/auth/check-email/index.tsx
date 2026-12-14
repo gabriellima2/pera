@@ -9,7 +9,7 @@ import {
   ScreenTitle,
 } from '@/components/public-screen/screen'
 import { useLocalSearchParams } from 'expo-router'
-import { z } from 'zod'
+import { checkEmailSearchParamsSchema } from './schemas'
 
 export function CheckEmailScreen() {
   const params = useLocalSearchParams()
@@ -43,10 +43,3 @@ export function CheckEmailScreen() {
     </Screen>
   )
 }
-
-const checkEmailSearchParamsSchema = z.object({
-  email: z.preprocess(
-    (value) => (Array.isArray(value) ? value[0] : value),
-    z.string().trim().min(1).check(z.email()),
-  ),
-})

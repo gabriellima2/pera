@@ -17,17 +17,12 @@ import { Form, FormFooter } from '@/components/ui/form'
 import { useAuth } from '@/contexts/auth-context'
 import { ReauthenticationRequiredError } from '@/errors/reauthenticated-required-error'
 import { isReauthenticationNeeded } from '@/lib/supabase/auth-errors'
-import {
-  currentPasswordSchema,
-  emailOtpCodeSchema,
-  newPasswordWithConfirmationSchema,
-} from '@/schemas/auth.schema'
 import { useForm } from '@tanstack/react-form'
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { useMemo, useState } from 'react'
 import { toast } from 'sonner-native'
-import { z } from 'zod'
+import { createChangePasswordSchema } from './schemas'
 
 type ChangePasswordFormValues = {
   currentPassword: string
@@ -93,11 +88,7 @@ export function ChangePasswordScreen() {
     })
 
   const changePasswordSchema = useMemo(
-    () =>
-      newPasswordWithConfirmationSchema.extend({
-        currentPassword: currentPasswordSchema,
-        nonce: needsReauthentication ? emailOtpCodeSchema : z.string(),
-      }),
+    () => createChangePasswordSchema(needsReauthentication),
     [needsReauthentication],
   )
 

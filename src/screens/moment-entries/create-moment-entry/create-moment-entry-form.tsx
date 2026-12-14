@@ -23,7 +23,7 @@ import { useForm } from '@tanstack/react-form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { toast } from 'sonner-native'
-import { z } from 'zod'
+import { createMomentEntrySchema } from './schemas'
 
 type CreateMomentEntryFormProps = {
   situationOptions: SelectOption[]
@@ -216,31 +216,3 @@ export function CreateMomentEntryForm({
     </Form>
   )
 }
-
-const createMomentEntrySchema = z
-  .object({
-    emotion: z.string().trim().nonempty('Obrigatório'),
-    situationId: z.string().trim().nonempty('Obrigatório'),
-    situationDescription: z.string().trim(),
-    rememberDate: z.boolean(),
-    date: z.string().trim(),
-    notes: z.string().trim(),
-  })
-  .superRefine((data, ctx) => {
-    if (isOtherSituationValue(data.situationId)) {
-      if (!data.situationDescription) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['situationDescription'],
-          message: 'Obrigatório',
-        })
-      }
-    }
-    if (data.rememberDate && !data.date) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['date'],
-        message: 'Obrigatório',
-      })
-    }
-  })

@@ -17,7 +17,7 @@ import { useForm } from '@tanstack/react-form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { toast } from 'sonner-native'
-import { z } from 'zod'
+import { editDailyEntrySchema } from './schemas'
 
 type EditDailyEntryFormProps = {
   dailyEntry: DailyEntryToEdit
@@ -110,8 +110,3 @@ export function EditDailyEntryForm({ dailyEntry }: EditDailyEntryFormProps) {
     </Form>
   )
 }
-
-const editDailyEntrySchema = z.object({
-  emotion: z.string().trim().nonempty('Obrigatório'),
-  notes: z.string().trim(),
-})

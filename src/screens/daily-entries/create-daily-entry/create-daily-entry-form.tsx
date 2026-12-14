@@ -17,7 +17,7 @@ import { useForm } from '@tanstack/react-form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { toast } from 'sonner-native'
-import { z } from 'zod'
+import { createDailyEntrySchema } from './schemas'
 
 type CreateDailyEntryFormProps = {
   emotion: string
@@ -106,8 +106,3 @@ export function CreateDailyEntryForm({ emotion }: CreateDailyEntryFormProps) {
     </Form>
   )
 }
-
-const createDailyEntrySchema = z.object({
-  emotion: z.string().trim().nonempty('Obrigatório'),
-  notes: z.string().trim(),
-})
