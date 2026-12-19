@@ -8,7 +8,7 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "test": "jest --collect-coverage",
+    "test": "jest",
     "test:watch": "jest --watch"
   },
   "dependencies": {
@@ -48,6 +48,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@testing-library/react-native": "^14.1.1",
     "@types/jest": "29.5.14",
     "@types/react": "~19.1.0",
     "eslint": "^9.0.0",
