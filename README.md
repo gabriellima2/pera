@@ -26,6 +26,7 @@ Também há exercícios guiados de respiração (diafragmática, box, 4-7-8 e co
 - [TanStack Form](https://tanstack.com/form) e [Zod](https://zod.dev/)
 - [Shopify Restyle](https://shopify.github.io/restyle/)
 - [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)
+- [Jest](https://jestjs.io/) e [React Native Testing Library](https://callstack.github.io/react-native-testing-library/) (testes)
 
 # Rodando o projeto
 
@@ -85,7 +86,13 @@ npm run android   # build e execução nativa Android (dev client)
 npm run ios       # build e execução nativa iOS (dev client)
 npm run web       # versão web via Metro
 npm run lint      # ESLint (Expo)
+npm run test      # testes (Jest)
+npm run test:watch # testes em modo watch
 ```
+
+## Testes
+
+Os testes usam Jest com `jest-expo` e React Native Testing Library, com os arquivos `.test.ts` / `.test.tsx` junto ao código. As dependências nativas são mockadas em `jest.setup.ts` e o Supabase é mockado nos próprios testes, então não é preciso subir o Supabase local para rodar a suíte.
 
 ## Encerrar o desenvolvimento
 
