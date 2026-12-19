@@ -80,6 +80,7 @@ export function SignInForm() {
                     value={field.state.value}
                     onChangeText={field.handleChange}
                     onBlur={field.handleBlur}
+                    testID="password-input"
                   />
                   <Box alignSelf="flex-end">
                     <TextLink href="/(auth)/forgot-password">

@@ -131,6 +131,7 @@ export function ChangePasswordScreen() {
                     value={field.state.value}
                     onChangeText={field.handleChange}
                     onBlur={field.handleBlur}
+                    testID="current-password-input"
                   />
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
                 </Field>
@@ -151,6 +152,7 @@ export function ChangePasswordScreen() {
                     value={field.state.value}
                     onChangeText={field.handleChange}
                     onBlur={field.handleBlur}
+                    testID="new-password-input"
                   />
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
                 </Field>
@@ -173,6 +175,7 @@ export function ChangePasswordScreen() {
                     value={field.state.value}
                     onChangeText={field.handleChange}
                     onBlur={field.handleBlur}
+                    testID="confirm-password-input"
                   />
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
                 </Field>
@@ -195,6 +198,7 @@ export function ChangePasswordScreen() {
                       value={field.state.value}
                       onChangeText={field.handleChange}
                       onBlur={field.handleBlur}
+                      testID="nonce-input"
                     />
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />

@@ -130,6 +130,7 @@ export function SignUpForm() {
                   onBlur={field.handleBlur}
                   newPassword
                   placeholder={`Mínimo de ${AUTH_PASSWORD_MIN_LENGTH} caracteres`}
+                  testID="password-input"
                 />
                 {isInvalid && <FieldError errors={field.state.meta.errors} />}
               </Field>

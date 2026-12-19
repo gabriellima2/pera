@@ -64,6 +64,7 @@ export function ResetPasswordForm() {
                   onChangeText={field.handleChange}
                   onBlur={field.handleBlur}
                   placeholder={`Mínimo de ${AUTH_PASSWORD_MIN_LENGTH} caracteres`}
+                  testID="password-input"
                 />
                 {isInvalid && <FieldError errors={field.state.meta.errors} />}
               </Field>
@@ -84,6 +85,7 @@ export function ResetPasswordForm() {
                   value={field.state.value}
                   onChangeText={field.handleChange}
                   onBlur={field.handleBlur}
+                  testID="confirm-password-input"
                 />
                 {isInvalid && <FieldError errors={field.state.meta.errors} />}
               </Field>
