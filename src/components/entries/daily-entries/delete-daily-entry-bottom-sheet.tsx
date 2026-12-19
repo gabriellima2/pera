@@ -37,7 +37,7 @@ export function DeleteDailyEntryBottomSheet({
       isVisible={isVisible}
       onClose={onClose}
       loading={isDeletingDailyEntry}
-      onConfirm={() => deleteDailyEntry(dailyEntryId)}
+      onConfirm={() => void deleteDailyEntry(dailyEntryId).catch(() => {})}
     />
   )
 }

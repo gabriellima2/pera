@@ -40,7 +40,7 @@ export function SignOutConfirmationBottomSheet({
             variant="danger"
             label="Sair"
             loading={isSigningOut}
-            onPress={confirmSignOut}
+            onPress={() => void confirmSignOut().catch(() => {})}
           />
           <Button
             variant="secondary"

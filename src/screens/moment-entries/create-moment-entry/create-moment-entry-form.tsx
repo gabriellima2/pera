@@ -60,7 +60,7 @@ export function CreateMomentEntryForm({
     validators: {
       onSubmit: createMomentEntrySchema,
     },
-    onSubmit: ({ value }) => createMomentEntry(value),
+    onSubmit: ({ value }) => createMomentEntry(value).catch(() => {}),
   })
 
   return (

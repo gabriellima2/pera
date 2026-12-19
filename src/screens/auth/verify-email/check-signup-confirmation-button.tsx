@@ -24,7 +24,7 @@ export function CheckSignupConfirmationButton() {
     <Button
       label="Já confirmei"
       loading={isPending}
-      onPress={() => void refreshSessionMutation()}
+      onPress={() => void refreshSessionMutation().catch(() => {})}
     />
   )
 }

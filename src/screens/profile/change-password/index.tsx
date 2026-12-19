@@ -106,7 +106,7 @@ export function ChangePasswordScreen() {
       changePasswordMutation({
         ...value,
         needsReauthentication,
-      }),
+      }).catch(() => {}),
   })
 
   return (
@@ -226,7 +226,7 @@ export function ChangePasswordScreen() {
               label="Reenviar código de confirmação"
               variant="secondary"
               loading={isResendingCode}
-              onPress={() => void resendReauthCode()}
+              onPress={() => void resendReauthCode().catch(() => {})}
             />
           )}
         </FormFooter>

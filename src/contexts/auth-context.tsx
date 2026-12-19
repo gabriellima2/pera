@@ -238,7 +238,9 @@ export function AuthProvider({ children }: PropsWithChildren) {
   }, [])
 
   const completePasswordRecovery = useCallback(async () => {
-    await signOut()
+    try {
+      await signOut()
+    } catch {}
     setIsPasswordRecovery(false)
   }, [signOut])
 

@@ -52,7 +52,7 @@ export function EditDailyEntryForm({ dailyEntry }: EditDailyEntryFormProps) {
         id: dailyEntry.id,
         emotion: value.emotion,
         notes: value.notes,
-      }),
+      }).catch(() => {}),
   })
 
   return (

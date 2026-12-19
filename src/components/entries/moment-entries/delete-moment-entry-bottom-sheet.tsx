@@ -37,7 +37,7 @@ export function DeleteMomentEntryBottomSheet({
       isVisible={isVisible}
       onClose={onClose}
       loading={isDeletingMomentEntry}
-      onConfirm={() => deleteMomentEntry(momentEntryId)}
+      onConfirm={() => void deleteMomentEntry(momentEntryId).catch(() => {})}
     />
   )
 }

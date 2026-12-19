@@ -66,7 +66,7 @@ export function EditMomentEntryForm({
       editMomentEntry({
         id: momentEntry.id,
         ...value,
-      }),
+      }).catch(() => {}),
   })
 
   return (

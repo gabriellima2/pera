@@ -48,7 +48,7 @@ export function CreateDailyEntryForm({ emotion }: CreateDailyEntryFormProps) {
     validators: {
       onSubmit: createDailyEntrySchema,
     },
-    onSubmit: ({ value }) => createDailyEntry(value),
+    onSubmit: ({ value }) => createDailyEntry(value).catch(() => {}),
   })
 
   return (

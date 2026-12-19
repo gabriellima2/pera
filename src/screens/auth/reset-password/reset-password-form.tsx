@@ -43,7 +43,8 @@ export function ResetPasswordForm() {
     validators: {
       onSubmit: newPasswordWithConfirmationSchema,
     },
-    onSubmit: ({ value }) => updatePasswordMutation(value.password),
+    onSubmit: ({ value }) =>
+      updatePasswordMutation(value.password).catch(() => {}),
   })
 
   return (

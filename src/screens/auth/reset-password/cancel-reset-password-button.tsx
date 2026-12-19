@@ -23,7 +23,7 @@ export function CancelResetPasswordButton() {
       label="Cancelar"
       variant="secondary"
       loading={isPending}
-      onPress={() => void cancel()}
+      onPress={() => void cancel().catch(() => {})}
     />
   )
 }

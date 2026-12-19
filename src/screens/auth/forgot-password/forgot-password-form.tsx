@@ -34,7 +34,8 @@ export function ForgotPasswordForm() {
     validators: {
       onSubmit: forgotPasswordSchema,
     },
-    onSubmit: ({ value }) => requestPasswordResetMutation(value.email),
+    onSubmit: ({ value }) =>
+      requestPasswordResetMutation(value.email).catch(() => {}),
   })
 
   return (

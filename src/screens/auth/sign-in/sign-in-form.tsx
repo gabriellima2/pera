@@ -41,7 +41,9 @@ export function SignInForm() {
       onSubmit: signInSchema,
     },
     onSubmit: ({ value }) =>
-      signInMutation({ email: value.email, password: value.password }),
+      signInMutation({ email: value.email, password: value.password }).catch(
+        () => {},
+      ),
   })
 
   return (

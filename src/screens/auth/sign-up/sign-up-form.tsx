@@ -69,7 +69,7 @@ export function SignUpForm() {
         name: value.name,
         email: value.email,
         password: value.password,
-      }),
+      }).catch(() => {}),
   })
 
   return (

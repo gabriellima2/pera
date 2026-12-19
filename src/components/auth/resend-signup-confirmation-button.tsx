@@ -27,7 +27,7 @@ export function ResendSignupConfirmationButton({
       label="Reenviar e-mail"
       variant="secondary"
       loading={isPending}
-      onPress={() => void resendConfirmation()}
+      onPress={() => void resendConfirmation().catch(() => {})}
     />
   )
 }
