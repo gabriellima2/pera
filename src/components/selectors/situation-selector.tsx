@@ -28,6 +28,7 @@ export function SituationSelector({
             key={option.value}
             label={option.label}
             variant={isSelected ? 'accent' : undefined}
+            accessibilityState={{ selected: isSelected }}
             onPress={() => onSelect(option.value)}
           />
         )

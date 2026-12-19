@@ -34,10 +34,16 @@ export function Chip({
   rightIcon: RightIcon,
   leftIcon: LeftIcon,
   onPress,
+  accessibilityState,
   ...props
 }: ChipProps) {
   return (
-    <Pressable onPress={onPress}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={accessibilityState}
+      onPress={onPress}
+    >
       {({ pressed }) => (
         <BaseChip
           flexDirection="row"

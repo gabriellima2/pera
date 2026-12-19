@@ -11,11 +11,13 @@ export function BooleanSelector({ value, onSelect }: BooleanSelectorProps) {
       <Chip
         label="Sim"
         variant={value ? 'accent' : undefined}
+        accessibilityState={{ selected: value }}
         onPress={() => onSelect(true)}
       />
       <Chip
         label="Não"
         variant={!value ? 'accent' : undefined}
+        accessibilityState={{ selected: !value }}
         onPress={() => onSelect(false)}
       />
     </ChipGroup>

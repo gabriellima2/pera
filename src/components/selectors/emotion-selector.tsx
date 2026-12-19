@@ -17,6 +17,9 @@ export function EmotionSelector({ id, value, onSelect }: EmotionSelectorProps) {
         return (
           <Pressable
             key={emotion}
+            accessibilityRole="button"
+            accessibilityLabel={EMOTION_LABELS[emotion]}
+            accessibilityState={{ selected: isSelected }}
             onPress={() => onSelect(emotion)}
             style={{
               flexBasis: '25%',
